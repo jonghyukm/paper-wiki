@@ -1,0 +1,12 @@
+[
+  {
+    "title": "OFDM을 만난 Deep JSCC",
+    "subtitle": "다중경로 페이딩 채널을 위한 OFDM 기반 심층 소스·채널 결합 부호화",
+    "authors": "Mingyu Yang · Chenghong Bian · Hun-Seok Kim",
+    "venue": "IEEE TCCN",
+    "year": 2022,
+    "tags": ["무선통신", "OFDM", "Deep JSCC", "이미지 복원"],
+    "summary": "파일럿 개수와 채널 추정 보정망의 트레이드오프, 그리고 적대적 학습(JSCC-adv)으로 화질(PSNR) 대신 분류 정확도를 끌어올린 실험을 정리한 논문.",
+    "file": "papers/OFDM_JSCC_논문위키.html"
+  }
+]
