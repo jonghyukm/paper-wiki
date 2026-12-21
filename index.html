@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>논문위키 | 나만의 연구 아카이브</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f1f3f5;
+      color: #24292d;
+      font: 16px/1.6 "Pretendard", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+    }
+    header {
+      background: #008275;
+      color: white;
+      padding: 14px 4%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    header .inner, main {
+      max-width: 970px;
+      margin: auto;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header span {
+      font-size: 13px;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+    main {
+      padding: 24px 4% 60px;
+    }
+    .controls {
+      background: white;
+      border: 1px solid #d6dcdf;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    #search {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #cbd3d7;
+      border-radius: 4px;
+      outline: none;
+    }
+    #search:focus {
+      border-color: #008275;
+      box-shadow: 0 0 0 2px rgba(0,130,117,0.15);
+    }
+    .tags {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-btn {
+      background: #eaf4f2;
+      color: #006c61;
+      border: 1px solid #b8dbd7;
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tag-btn:hover, .tag-btn.active {
+      background: #008275;
+      color: white;
+      border-color: #008275;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #d6dcdf;
+      border-top: 4px solid #008275;
+      border-radius: 4px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #56616b;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0 0 4px;
+      color: #006c61;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: #4a5568;
+      margin: 0 0 10px;
+    }
+    .card-summary {
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 14px;
+      flex-grow: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .card-tag {
+      font-size: 11px;
+      background: #f1f3f5;
+      color: #495057;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .empty {
+      text-align: center;
+      color: #56616b;
+      padding: 40px 0;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>논문위키 <span id="count">불러오는 중...</span></h1>
+    </div>
+  </header>
+  <main>
+    <div class="controls">
+      <input id="search" type="search" placeholder="제목, 저자, 태그, 내용으로 검색...">
+      <div class="tags" id="tagBar"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    let papers = [];
+    let activeTag = "전체";
+
+    async function init() {
+      const res = await fetch("papers.json");
+      papers = await res.json();
+      renderTags();
+      renderCards();
+    }
+
+    function renderTags() {
+      const tagSet = new Set(["전체"]);
+      papers.forEach(p => p.tags.forEach(t => tagSet.add(t)));
+      const tagBar = document.getElementById("tagBar");
+      tagBar.innerHTML = [...tagSet].map(t =>
+        `<button class="tag-btn ${t === activeTag ? 'active' : ''}" onclick="setTag('${t}')">${t}</button>`
+      ).join("");
+    }
+
+    function setTag(tag) {
+      activeTag = tag;
+      renderTags();
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const filtered = papers.filter(p => {
+        const matchTag = activeTag === "전체" || p.tags.includes(activeTag);
+        const text = `${p.title} ${p.subtitle} ${p.authors} ${p.venue} ${p.year} ${p.summary} ${p.tags.join(" ")}`.toLowerCase();
+        return matchTag && text.includes(q);
+      });
+
+      document.getElementById("count").textContent = `총 ${filtered.length}편`;
+      const grid = document.getElementById("grid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">조건에 맞는 논문이 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <a class="card" href="${p.file}">
+          <div class="card-meta">${p.year} · ${p.venue} · ${p.authors}</div>
+          <div class="card-title">${p.title}</div>
+          <div class="card-sub">${p.subtitle}</div>
+          <p class="card-summary">${p.summary}</p>
+          <div class="card-tags">${p.tags.map(t => `<span class="card-tag">#${t}</span>`).join("")}</div>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("search").addEventListener("input", renderCards);
+    init();
+  </script>
+</body>
+</html>
