@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어느 단말이 보내고, 몇 비트까지 틀려도 될까 | 논문위키</title>
+<meta name="description" content="서버의 추론 출력이 허용 범위 안에서만 달라진다면, 특징마다 다른 오류율을 허용해 업로드 시간을 줄일 수 있을까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/TWC.2024.3480352" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE TWC　·　2024</small>
+<h1>어느 단말이 보내고, 몇 비트까지 틀려도 될까</h1>
+<div class="sub">멀티모달 분산 네트워크의 시맨틱 특징 스케줄링과 전송률 제어</div>
+<div class="tags">분류　멀티모달　·　스케줄링　·　전송률 제어　·　최적화</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 채널이 좋은 단말만 부르면 생기는 일</a>
+<a href="#s2">2. 서버가 주문하는 것은 특징 번호다</a>
+<a href="#s3">3. 오류 한 번이 추론 결과까지 가는 경로</a>
+<a href="#s4">4. 오류를 허용하면 왜 빨라지는가</a>
+<a href="#s5">5. 단말을 고르려면 오류율이, 오류율을 정하려면 단말이 필요하다</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Huiguo Gao · Guanding Yu · Yangshuo He · Yuanwei Liu</dd><dt>발표</dt><dd>IEEE TWC · 2024</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/TWC.2024.3480352">Semantic Feature Scheduling and Rate Control in Multi-Modal Distributed Network</a></dd></dl></aside>
+</div>
+<div class="lead">서버의 추론 출력이 허용 범위 안에서만 달라진다면, 특징마다 다른 오류율을 허용해 업로드 시간을 줄일 수 있을까?</div>
+<div class="flow"><div><b>01</b>단말별 특징 추출</div><div><b>02</b>중요도와 CSI 보고</div><div><b>03</b>서버가 단말·오류율 지정</div><div><b>04</b>순차 업로드와 통합 추론</div></div>
+<h2 id="s1"><a href="#toc">1.</a>채널이 좋은 단말만 부르면 생기는 일</h2><div class="ref">원문 Ⅰ · Ⅱ-A · 그림 1</div>
+<p>여러 단말이 텍스트·음성·영상을 수집하고 서버 한 대가 이를 합쳐 판단한다. 같은 종류의 센서가 여러 대라면 비슷한 정보를 중복해서 보낼 수 있다. 한편 같은 오류가 나도 서버의 판단에 미치는 영향은 특징마다 다르다. 전송하기 쉬운 단말을 찾는 일과 틀리면 곤란한 정보를 찾는 일이 동시에 생긴다.</p>
+<p>저자들은 이 두 차이에 이름을 붙인다. 단말마다 독립적으로 페이딩을 겪는 데서 오는 <b>채널 다양성</b>, 모달리티와 관측값에 따라 특징의 영향력이 달라지는 데서 오는 <b>의미적 다양성</b>이다. 두 번째 차이를 전송률 계산에 넣으려면 먼저 ‘중요하다’를 숫자로 바꿔야 한다.</p>
+<h2 id="s2"><a href="#toc">2.</a>서버가 주문하는 것은 특징 번호다</h2><div class="ref">원문 Ⅱ-A · 식 (3)</div>
+<p>단일 안테나 단말 K개가 각자 보유한 모달리티의 인코더를 돌린다. 같은 모달리티에는 같은 구조를 쓰며, 모달리티 m의 출력 차원은 Nₘ이다. 인덱스 n으로 필요한 특징을 구별하고, 단말 k가 보유한 값을 uₖⁿ, 양자화한 크기를 Dₖⁿ비트로 쓴다.</p>
+<table>
+<tr><th>기호</th><th>의미</th><th>누가 정하는가</th></tr>
+<tr><td>Dₖⁿ, Bₖ, γₖ</td><td>특징 비트 수, 단말 대역폭, SNR</td><td>해당 문제에 주어진 조건</td></tr>
+<tr><td>ρₖⁿ</td><td>단말 k가 특징 n을 보내면 1</td><td>서버의 이산 선택</td></tr>
+<tr><td>εₖⁿ</td><td>해당 전송에 허용할 비트 오류 확률</td><td>서버의 연속 제어</td></tr>
+</table>
+<p>단말은 특징 본문에 앞서 중요도와 채널 상태를 보고한다. 서버는 필요한 조합과 전송률을 정해 요청한다. 단말별 대역폭은 미리 주어지고, 여러 슬롯에 걸쳐 순차적으로 보낸다. 논문은 업로드가 지연의 대부분을 차지한다고 놓고 연산·보고·요청 시간은 목적함수에서 생략한다.</p>
+<div class="eq">각 n에 대해　∑ₖ ρₖⁿ = 1　　　T = ∑ₖ ∑ₙ ρₖⁿ Dₖⁿ / Rₖⁿ</div>
+<p>여기서 ‘선택’의 의미가 정해진다. <b>필요한 각 특징은 반드시 한 번씩 채운다.</b> 중요도가 낮다고 빈칸으로 두는 선택지는 없다. 대신 그 칸을 어느 단말에서 받아 얼마나 정확히 보낼지를 바꾼다.</p>
+<h2 id="s3"><a href="#toc">3.</a>오류 한 번이 추론 결과까지 가는 경로</h2><div class="ref">원문 Ⅱ-B~C · 식 (1)~(5) · 부록</div>
+<p>특징 하나가 Δ만큼 변했다고 하자. 신경망을 통과한 뒤의 변화도 Δ라고 쓸 수는 없다. 저자들은 신경망 강건성 검증에 쓰이는 선형 완화 기반 섭동 분석(LiRPA)을 가져온다. 입력이 허용 구간에서 움직일 때 출력이 들어갈 범위를 위아래에서 선형식으로 감싸는 방법이다.</p>
+<p>각 층을 거쳐 최종 출력의 상한과 하한을 입력 특징의 함수로 적는다. 무선 전송에 의한 변동과 관련된 항을 남기면, 특징의 허용 변화폭 앞에 두 경계의 기울기 크기를 합한 계수가 붙는다. 이 계수를 중요도 w로 줄여 쓰면 다음과 같다.</p>
+<div class="eq">wₖⁿ = ∣aₖⁿ,U∣ + ∣aₖⁿ,L∣　　　Φ = ∑ₖ,ₙ ρₖⁿ wₖⁿ Δₖⁿ</div>
+<p>같은 변화폭도 w가 크면 출력 범위를 크게 벌린다. 그렇다면 오류 확률 ε와 변화폭 Δ를 어떻게 연결할까? [0, 1]로 정규화한 고정소수점 값에서 각 자리의 무게는 1/2, 1/4, …, 2⁻ᴰ이다. 논문은 각 비트에 독립적으로 같은 오류 확률을 적용해 식 (5)의 모델을 쓴다.</p>
+<div class="eq">Δₖⁿ = εₖⁿ (1 − 2<sup>−Dₖⁿ</sup>)</div>
+<details><summary>다른 단말의 특징을 모르는데 중요도는 어떻게 구하는가?</summary><p>저자들은 학습 단계에서 얻은 특징과 중요도 쌍을 활용하는 국소 가중 회귀(LWR)를 설명한다. 새 특징에 가까운 학습 표본을 찾고 커널 가중치를 매긴 뒤 그 주변에서 회귀식을 맞춰 중요도를 추정한다. 배포 후 다른 단말의 현재 특징까지 모두 공유해야 하는 부담을 다룬 부분이다.</p></details>
+<h2 id="s4"><a href="#toc">4.</a>오류를 허용하면 왜 빨라지는가</h2><div class="ref">원문 Ⅱ-C · 문제 P1</div>
+<p>유한 블록 길이 L에서는 신뢰도를 올리기 위해 용량에서 일정량을 빼고 전송한다. 오류 확률을 낮추면 역 Q 함수가 커져 아래 식에서 빼는 양이 늘어난다. 같은 비트 수를 보내는 데 더 오래 걸린다.</p>
+<div class="eq">R = B [ log₂(1+γ) − Q⁻¹(ε) √(V(γ)/L) / ln 2 ]<br>V(γ) = 1 − (1+γ)⁻²</div>
+<p>이제 총 업로드 시간 T를 최소화하되 Φ ≤ Δ₀, 0 ≤ ε ≤ 0.5와 앞의 단말 선택 조건을 지킨다. Φ에 들어가는 가중치가 큰 특징은 같은 ε를 허용해도 더 많은 왜곡 예산을 쓴다. 저자들은 변조·부호화 조절로 ε를 연속적으로 바꿀 수 있다고 이상화한다.</p>
+<h2 id="s5"><a href="#toc">5.</a>단말을 고르려면 오류율이, 오류율을 정하려면 단말이 필요하다</h2><div class="ref">원문 Ⅲ-A~B · 문제 P2~P3 · 알고리즘 1~2</div>
+<ol>
+<li><b>먼저 선택을 느슨하게 만든다.</b> 아직 단말을 정하지 않은 ρ만 0과 1 사이의 연속값으로 푼다. 실제 선택보다 허용 범위가 넓으므로 최소 시간은 해당 후보군이 달성할 수 있는 시간의 하한이다.</li>
+<li><b>곱을 변수 하나로 묶는다.</b> q = ρ̃ε로 치환하면 왜곡 제약에서 곱이 사라진다. 시간 항에는 ρ̃와 q/ρ̃가 들어간다. 저자들은 이 형태의 볼록성을 보이고 블록 좌표 하강법을 적용한다.</li>
+<li><b>두 문턱을 번갈아 찾는다.</b> q를 고정하고 특징마다 선택 가중치 합이 1이 되도록 승수 λₙ을 이분 탐색한다. 다음엔 선택 가중치를 고정하고 전체 왜곡 한도를 맞추도록 공통 승수 φ를 이분 탐색한다. 시간 변화가 충분히 작으면 멈춘다.</li>
+<li><b>실제 단말 조합으로 돌아온다.</b> 분기한정법은 미결정 선택을 고정하며 후보를 나눈다. 제약을 만족하지 못하거나 하한부터 이미 확보한 실행 가능 해보다 느린 가지는 버린다. 남은 하한이 현재 해를 개선할 수 없으면 종료한다.</li>
+</ol>
+<details><summary>계산량을 줄이는 버전은 어디서 멈추는가?</summary><p>최악에는 특징 N개마다 K개 단말을 선택해 Kᴺ개 조합이 생긴다. 저복잡도 방식은 뿌리 노드의 완화 문제만 풀고 특징별로 가장 큰 선택 가중치를 1로 만든다. 그 선택을 고정한 뒤 오류율을 다시 구한다. 완화 해의 소수점 값을 그대로 송신 비율로 쓰지는 않는다.</p></details>
+<details><summary>실험 요약 · 원문 Ⅳ</summary><p>CMU-MOSI와 CMU-MOSEI의 멀티모달 감정 점수 회귀에서 업로드 지연과 추론 성능을 살폈다. 실험의 평균절대오차·상관계수와 최적화에 쓴 출력 변화폭 Φ는 서로 다른 지표다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/TWC.2024.3480352">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>

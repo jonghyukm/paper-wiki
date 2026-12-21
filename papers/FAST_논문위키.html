@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAST, 중요한 특징은 언제 어느 안테나로 보낼까 | 논문위키</title>
+<meta name="description" content="사진을 복원해 봐야 알 수 있는 중요도를 사진을 보내기 전에 어떻게 구할까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/TWC.2025.3569320" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE TWC　·　2025</small>
+<h1>FAST, 중요한 특징은 언제 어느 안테나로 보낼까</h1>
+<div class="sub">시공간 중요도를 고려한 시맨틱 통신의 특징 할당</div>
+<div class="tags">분류　특징 배치　·　MIMO　·　채널 예측　·　지식 증류　·　이미지 복원</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 특징에도 순위가 있고 자리에도 순위가 있다</a>
+<a href="#s2">2. 자리만 바꾸고 모양은 그대로 둔다</a>
+<a href="#s3">3. 첫 번째 미래를 알아내는 법</a>
+<a href="#s4">4. 두 번째 미래와 시간표 짜기</a>
+<a href="#s5">5. 안테나가 늘어나면 ‘좋은 자리’의 뜻도 달라진다</a>
+<a href="#s6">6. 양방향으로 오가는 두 순서표</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Kequan Zhou · Guangyi Zhang · Yunlong Cai · Qiyu Hu · Guanding Yu · A. Lee Swindlehurst</dd><dt>발표</dt><dd>IEEE TWC · 2025</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/TWC.2025.3569320">Feature Allocation for Semantic Communication With Space-Time Importance Awareness</a></dd></dl></aside>
+</div>
+<div class="lead">사진을 복원해 봐야 알 수 있는 중요도를 사진을 보내기 전에 어떻게 구할까?</div>
+<div class="flow"><div><b>01</b>특징 지도 추출</div><div><b>02</b>중요도 평가와 미래 CSI 예측</div><div><b>03</b>시공간 순위 매칭</div><div><b>04</b>검출·역순열·복원</div></div>
+<h2 id="s1"><a href="#toc">1.</a>특징에도 순위가 있고 자리에도 순위가 있다</h2><div class="ref">원문 Ⅰ · Ⅱ · 그림 2</div>
+<p>인코더는 사진을 c장의 특징 지도로 바꾼다. 전송 중 어느 한 장이 망가졌을 때의 피해는 지도마다 다르다. 공교롭게도 무선 채널도 시간에 따라 달라진다. 송신 안테나가 여럿이라면 같은 순간에도 어느 안테나를 쓰느냐에 따라 검출 품질이 갈린다.</p>
+<p>FAST는 기존 송수신기 사이에 <b>순서를 바꾸는 장치와 되돌리는 장치</b>를 끼워 넣는다. 중요한 지도가 하필 가장 나쁜 순간에 전송되는 일을 피하려는 것이다. 문제는 송신 직전에 필요한 두 가지 답, 즉 ‘어느 지도가 중요한가’와 ‘언제가 좋은가’가 모두 미래에 있다는 점이다.</p>
+<h2 id="s2"><a href="#toc">2.</a>자리만 바꾸고 모양은 그대로 둔다</h2><div class="ref">원문 Ⅱ · 식 (1)~(8)</div>
+<p>입력 s를 인코더 F₁에 넣으면 A ∈ ℝ<sup>c×h×w</sup>를 얻는다. Aₖ는 가로 w, 세로 h의 지도 한 장이다. 할당기가 조작하는 축은 맨 앞의 c다. 지도 내부의 픽셀 순서는 건드리지 않는다.</p>
+<div class="eq"> A = F₁(s)　　 ω = W(A)　　 (Ã, η) = G₁(A, ω, Γ̃)</div>
+<p>W는 지도별 점수 c개를 내는 평가기다. Γ̃는 수신기가 지난 채널 표본을 이용해 예측한 미래 채널이다. G₁은 두 정보를 받아 재배열한 특징 Ã와 새 순서 η를 만든다. 복소 심벌 x에는 평균 전력 ‖x‖²/k ≤ P를 적용한다.</p>
+<p>수신기는 검출한 심벌과 순서 정보를 역할당기에 넣는다. 디코더는 원래 순서로 돌아온 특징을 받아 이미지를 복원한다. 자리를 바꾼 책임은 할당기 쌍이 진다. 디코더가 새 순서를 매번 배울 필요가 없다.</p>
+<h2 id="s3"><a href="#toc">3.</a>첫 번째 미래를 알아내는 법</h2><div class="ref">원문 Ⅲ-A · 그림 3~4 · 알고리즘 1</div>
+<p>복원 손실 L(s, ŝ)을 특징 지도 한 장에 대해 미분하면 그 지도와 같은 크기의 기울기 행렬이 나온다. 한 원소의 변화에 손실이 얼마나 민감하게 반응하는지를 지도 전체에서 구한 셈이다. 저자들은 공간 평균으로 지도당 숫자 하나를 남긴다.</p>
+<div class="eq">Ωₖ = ∇<sub>Aₖ</sub>L(s, ŝ)　　 ωₖ = (1/hw) ∑ᵢ ∑ⱼ ∂L/∂aₖᵢⱼ</div>
+<p>그런데 식의 오른쪽에 벌써 복원 사진 ŝ가 있다. 이 값을 계산하려고 사진을 먼저 보내면 정작 이번 전송의 순서를 정하는 데 쓸 수 없다. 그래서 계산을 두 시점으로 분리한다.</p>
+<ol>
+<li><b>교사에게 답을 받는다.</b> 오프라인에서 송수신과 복원을 실제로 모의하고 역전파한다. 특징 A와 그에 대응하는 중요도 벡터 ω를 한 쌍으로 저장한다.</li>
+<li><b>학생에게 문제를 다시 낸다.</b> 층과 채널 수를 줄인 합성곱 평가기에 A만 보여 주고 교사가 산출한 ω를 예측하도록 지도학습한다.</li>
+<li><b>운용 중에는 학생만 부른다.</b> 인코더가 방금 만든 A를 평가기에 넣는다. 현재 사진의 수신 결과나 역전파를 기다리지 않고 점수를 얻는다.</li>
+</ol>
+<details><summary>여기서 교사 모델은 어느 신경망인가?</summary><p>원문의 교사는 하나의 큰 분류기를 가리키지 않는다. 기본 송수신 시스템과 알고리즘 1의 기울기 계산 절차를 통틀어 부르는 말이다. 식 (10)은 각 원소의 편미분을 공간 평균한 식으로 적혀 있다.</p></details>
+<h2 id="s4"><a href="#toc">4.</a>두 번째 미래와 시간표 짜기</h2><div class="ref">원문 Ⅲ-B~C · 그림 5 · 알고리즘 2</div>
+<p>수신기는 과거의 채널 상태를 차례로 표본화한다. 논문은 시간 상관이 있는 광의 정상 레일리 페이딩을 정현파 합으로 생성하고, 과거 관측을 상태에 반영하는 LSTM으로 이후의 채널을 예측한다. 한 슬롯에 특징 하나를 보내는 구성이라면 앞으로 c개 슬롯을 내다봐야 한다.</p>
+<div class="eq"> u = argsort↓(∣h̃∣)　　 v = argsort↓(ω)</div>
+<p>u의 첫 원소는 가장 좋은 슬롯의 <b>번호</b>, v의 첫 원소는 가장 중요한 특징의 <b>번호</b>다. 따라서 i번째 순위의 특징 A<sub>v[i]</sub>를 슬롯 u[i]에 둔다. 최고점 특징을 첫 슬롯에 보낸다는 뜻은 아니다. 첫 슬롯의 상태가 가장 좋을 이유는 없기 때문이다.</p>
+<h2 id="s5"><a href="#toc">5.</a>안테나가 늘어나면 ‘좋은 자리’의 뜻도 달라진다</h2><div class="ref">원문 Ⅳ-A~B · 식 (20)~(35) · 알고리즘 3</div>
+<p>이제 한 열은 한 시각, 한 행은 한 공간 경로인 표를 만든다. 한 칸에 특징 하나를 싣는 것은 같다. 달라지는 것은 칸의 성적을 매기는 방법이다.</p>
+<table>
+<tr><th>전송 방식</th><th>한 칸의 의미</th><th>품질 기준</th><th>예측 길이</th></tr>
+<tr><td>단일 안테나</td><td>한 슬롯</td><td>예측 이득 크기</td><td>c</td></tr>
+<tr><td>무프리코딩</td><td>송신 안테나 × 슬롯</td><td>MMSE 검출 후 신호 대 간섭·잡음비</td><td>c/Nₜ</td></tr>
+<tr><td>SVD 프리코딩</td><td>공간 부채널 × 슬롯</td><td>해당 특잇값</td><td>c/d</td></tr>
+</table>
+<p><b>무프리코딩.</b> 여러 안테나의 신호가 섞이므로 H의 한 원소가 크다는 것만으로는 부족하다. 수신기 필터 G를 통과한 뒤 j번째 신호가 얼마나 남는지, 다른 스트림이 얼마나 섞이는지, 잡음은 얼마나 커지는지를 함께 센다.</p>
+<details><summary>식 (24)의 세 항 펼치기</summary><p>hⱼ는 H의 j번째 열, gⱼ는 MMSE 필터의 j번째 행이다. qⱼ = P∣gⱼhⱼ∣² / (P∑ₖ≠ⱼ ∣gⱼhₖ∣² + σ²‖gⱼ‖²). 예측 H마다 대응하는 G를 구하므로 같은 안테나라도 시각에 따라 점수가 바뀐다.</p></details>
+<p><b>SVD 프리코딩.</b> H = UDVᴴ에서 V의 앞 d개 열을 송신에 쓰고 수신단에서 대응하는 U와 D로 분리한다. 공간축이 병렬 부채널로 바뀌므로 품질을 각 특잇값 λⱼ로 정의한다. 강한 경로와 약한 경로의 구분은 여전히 남는다.</p>
+<p>두 방식 모두 품질표를 일렬로 펴면 다시 c개다. 수신기는 이들을 정렬한 인덱스 u를 돌려보낸다. 송신기는 앞 절의 같은 순위끼리 짝짓기를 반복한다.</p>
+<h2 id="s6"><a href="#toc">6.</a>양방향으로 오가는 두 순서표</h2><div class="ref">원문 Ⅱ · Ⅳ · 알고리즘 3</div>
+<table>
+<tr><th>방향</th><th>내용</th><th>받는 쪽에서 하는 일</th></tr>
+<tr><td>수신기 → 송신기</td><td>예측 시공간 자원의 순위 u</td><td>송신기가 자체 계산한 v와 짝짓는다.</td></tr>
+<tr><td>송신기 → 수신기</td><td>실제 특징 재배열 정보 η</td><td>검출한 특징을 디코더의 원래 입력 순서로 돌린다.</td></tr>
+</table>
+<p>좋은 자리가 어디인지 알아도 송신기가 무엇을 거기에 넣었는지는 알 수 없다. 두 순서표가 따로 필요한 이유다.</p>
+<details><summary>실험 요약 · 원문 Ⅴ</summary><p>시간만 바꾸는 경우와 공간까지 바꾸는 경우를 나누고, 무프리코딩 및 SVD 전송에서 이미지 복원 성능을 비교했다. 저자들은 기존 코덱을 대대적으로 재학습하지 않고도 할당으로 복원 성능이 개선됐다고 보고했다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/TWC.2025.3569320">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>

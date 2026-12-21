@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital-SC, 단말은 몇 층까지 계산할까 | 논문위키</title>
+<meta name="description" content="단말의 계산 능력과 보낼 수 있는 비트 수가 모두 제한되어 있다면, 신경망의 어느 층에서 서버에 일을 넘길까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/TCCN.2024.3510586" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE TCCN　·　2025</small>
+<h1>Digital-SC, 단말은 몇 층까지 계산할까</h1>
+<div class="sub">적응형 신경망 분할과 학습형 비선형 양자화를 이용한 디지털 시맨틱 통신</div>
+<div class="tags">분류　디지털 시맨틱 통신　·　협력 추론　·　양자화　·　프루닝　·　지식 증류</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 계산을 덜 했는데 보낼 것은 더 많아진다</a>
+<a href="#s2">2. 분할 후보마다 변환기를 하나씩 단다</a>
+<a href="#s3">3. 한 장을 통째로 빼고, 남은 값의 눈금을 옮긴다</a>
+<a href="#s4">4. 서버는 비트 오류를 어떻게 경험하는가</a>
+<a href="#s5">5. 분할점을 고르는 망은 맨 마지막에 배운다</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Lei Guo · Wei Chen · Yuxuan Sun · Bo Ai</dd><dt>발표</dt><dd>IEEE TCCN · 2025</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/TCCN.2024.3510586">Digital-SC Digital Semantic Communication With Adaptive Network Split and Learned Non-Linear Quantization</a></dd></dl></aside>
+</div>
+<div class="lead">단말의 계산 능력과 보낼 수 있는 비트 수가 모두 제한되어 있다면, 신경망의 어느 층에서 서버에 일을 넘길까?</div>
+<div class="flow"><div><b>01</b>이미지와 BER로 분할점 선택</div><div><b>02</b>단말 앞단 계산</div><div><b>03</b>채널 가지치기·양자화</div><div><b>04</b>비트 전송과 서버 분류</div></div>
+<h2 id="s1"><a href="#toc">1.</a>계산을 덜 했는데 보낼 것은 더 많아진다</h2><div class="ref">원문 Ⅰ · Ⅱ · 그림 1~2</div>
+<p>단말에서 신경망 앞부분만 실행하고 나머지를 서버로 넘긴다. 그러면 단말이 계산하는 층 수는 줄어든다. 문제는 서버가 계산을 이어 가려면 그 지점의 중간 출력을 받아야 한다는 것이다. 합성곱을 거치면서 특징 지도가 여러 장으로 늘어났다면 중간 데이터가 원래 사진보다 클 수도 있다.</p>
+<p>저자들은 신경망의 분할 위치와 중간 출력의 디지털 표현을 함께 설계한다. <b>어디에서 넘길지, 몇 장을 넘길지, 한 값을 어떤 숫자로 대신할지</b>를 각각 다른 부분이 맡는다.</p>
+<h2 id="s2"><a href="#toc">2.</a>분할 후보마다 변환기를 하나씩 단다</h2><div class="ref">원문 Ⅱ · 식 (1)~(6)</div>
+<p>이상적인 환경에서 동작하는 n층 추론망 Ψ를 기준으로 삼는다. s층에서 나누면 단말에 남는 앞부분 αₛ가 의미 인코더, 서버의 뒷부분 βₛ가 의미 디코더다. 단말 연산 한계가 허용하는 마지막 층을 s<sub>max</sub>로 둔다. 후보마다 특징을 비트로 바꾸는 TRB를 달아 둔다.</p>
+<p>정책망이 세 번째 위치를 고르면 세 번째 TRB만 켜진다. 앞의 두 TRB에서 매번 비트로 바꿨다가 다시 푸는 구조가 아니다. 서버 역시 세 번째 위치 이후의 계산을 이어 간다.</p>
+<table>
+<tr><th>설계 변수</th><th>바뀌는 것</th><th>제약과의 관계</th></tr>
+<tr><td>분할점 s</td><td>단말이 실행할 층 수와 특징 형태</td><td>1 ≤ s ≤ s<sub>max</sub>, 정수</td></tr>
+<tr><td>채널별 계수 δₛ</td><td>남겨서 전송하는 지도 수</td><td>가로 × 세로 × 남은 채널 수 × q ≤ B<sub>max</sub></td></tr>
+<tr><td>복원 레벨 θₛ</td><td>각 q비트 단어가 가리키는 실수</td><td>레벨 수는 2ᑫ개</td></tr>
+</table>
+<div class="eq"> min　L<sub>se</sub>(αₛ, βₛ, δₛ, θₛ) + γ ‖δₛ‖₁</div>
+<p>첫 항은 수신 후의 분류 결과를, 두 번째 항은 전송할 채널을 줄이는 방향을 담당한다. γ가 크면 스케일 계수를 작게 만드는 압력이 커진다. 이 연속 벌점과 실제 전송 비트 수에 대한 상한은 식 (6)에 함께 등장한다.</p>
+<h2 id="s3"><a href="#toc">3.</a>한 장을 통째로 빼고, 남은 값의 눈금을 옮긴다</h2><div class="ref">원문 Ⅲ-A · 그림 3~5 · 식 (7)~(15)</div>
+<p><b>구조적 가지치기.</b> 특징 지도마다 학습 가능한 스케일을 하나씩 둔다. ℓ₁ 규제로 희소성을 유도하고 δₛ[k]가 문턱 η보다 작으면 해당 지도 전체를 전송에서 뺀다. 여기서 잘리는 ‘채널’은 신경망 특징축의 한 장이다.</p>
+<p><b>비선형 양자화.</b> 남은 실수를 q비트로 쓰려면 대표값이 2ᑫ개 필요하다. 균일 양자화는 최솟값과 최댓값 사이를 똑같이 나눈다. 값이 일부 구간에 몰려 있다면 적은 눈금이 엉뚱한 곳에 쓰일 수 있다. 논문은 대표값 자체를 학습시킨다.</p>
+<div class="eq"> bᵢ = (θᵢ₋₁ + θᵢ)/2　　 Δθᵢ = θᵢ − θᵢ₋₁</div>
+<p>경계 bᵢ를 지날 때마다 Δθᵢ만큼 올라가면 원하는 계단이 된다. 눈금이 움직이면 경계도 따라 움직인다. 그런데 계단의 수평 부분은 기울기가 0이다.</p>
+<details><summary>계단 모양을 유지하면서 어떻게 학습하는가?</summary><p>Q<sub>T</sub>(x) = θ₀ + ∑ᵢ Δθᵢ σ(T(x−bᵢ))로 각 단을 매끄러운 시그모이드로 근사한다. 처음에는 T를 작게 두어 경계 주변에서 기울기를 받고, 훈련이 진행되면 T를 키워 실제 계단에 가깝게 만든다. 마지막 디지털 변환에서는 구간에 대응하는 비트열을 사용한다.</p></details>
+<h2 id="s4"><a href="#toc">4.</a>서버는 비트 오류를 어떻게 경험하는가</h2><div class="ref">원문 Ⅲ-B~C · 식 (16)~(20)</div>
+<p>논문은 무선 구간을 비트가 확률 pᵦ로 뒤집히는 이진 대칭 채널(BSC)로 표현한다. 예를 들어 원문의 2비트 매핑에서는 00, 01, 10, 11이 차례로 θ₀, θ₁, θ₂, θ₃를 뜻한다. 01을 보내고 11을 받으면 서버는 θ₁ 대신 θ₃를 다음 층에 입력한다.</p>
+<p>훈련 때 이 차이를 줄이는 기준은 최종 분류에 둔다. 정답 클래스만 주면 오답 후보들 사이에 어떤 관계가 있었는지는 사라진다. 그래서 이상적인 망의 소프트맥스 직전 점수인 로짓 z<sub>ideal</sub>도 보관한다. 오류를 거친 수신망의 로짓 ẑ가 그 분포를 따라가도록 만든다.</p>
+<div class="eq"> L<sub>se</sub> = λ F<sub>CE</sub>(c, ĉ) + (1−λ) F<sub>se</sub>(z<sub>ideal</sub>, ẑ ; T<sub>se</sub>)</div>
+<p>첫 항은 실제 정답과의 교차엔트로피, 둘째는 온도로 조절한 교사·수신망의 확률분포를 비교하는 손실이다. 이 조합이 SLL이다. <b>양자화의 T를 키우면 더 날카로워지고, 로짓의 T<sub>se</sub>를 키우면 더 부드러워진다.</b> 두 온도는 서로 다른 곳에 들어간다.</p>
+<h2 id="s5"><a href="#toc">5.</a>분할점을 고르는 망은 맨 마지막에 배운다</h2><div class="ref">원문 Ⅲ-D~E · 그림 6 · 알고리즘 1</div>
+<p>어느 깊이가 오류에 강한지는 입력 영상과 BER에 따라 달라진다. 아직 각 후보의 양자화기도 완성되지 않았는데 좋은 분할점부터 가르칠 수는 없다. 그래서 학습 순서는 실제 사용 순서와 반대다.</p>
+<ol>
+<li><b>후보별 기본 학습.</b> 모든 허용 분할점에서 인코더·디코더·스케일·양자화 레벨을 SLL로 함께 훈련한다. 논문은 이 단계에서 BER을 10⁻²로 고정한다.</li>
+<li><b>희소화 재학습.</b> 앞의 가중치를 불러와 ℓ₁ 벌점을 추가한다. 저자들은 처음부터 희소성을 강제하면 수렴이 저해되어 두 단계로 나눴다고 설명한다.</li>
+<li><b>정책망용 정답 만들기.</b> 이제 통신망을 고정한다. 여러 BER과 입력에서 후보별 분류 성능을 평가해 가장 좋은 분할점을 원핫 벡터 h로 기록한다.</li>
+<li><b>정책망 학습과 사용.</b> 이미지 특징과 BER을 입력받아 후보별 확률 ĥ를 내고 h와의 평균제곱오차를 줄인다. 실제 전송 때는 최댓값 위치만 골라 그 경로를 실행한다.</li>
+</ol>
+<details><summary>실험 요약 · 원문 Ⅳ</summary><p>저자들은 고정 분할과 적응 분할을 비교하고, 가지치기·비선형 양자화·SLL을 각각 검토했다. 분류를 중심으로 설계한 방식을 이미지 복원에도 적용했다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/TCCN.2024.3510586">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>

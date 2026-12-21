@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상어 이름은 틀려도 상어가 어디 있는지는 안다 | 논문위키</title>
+<meta name="description" content="작은 분류기가 오답을 냈다면, 그 분류기가 눈여겨본 부분도 버려야 할까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/JIOT.2024.3440313" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE IoT Journal　·　2024</small>
+<h1>상어 이름은 틀려도 상어가 어디 있는지는 안다</h1>
+<div class="sub">협력 추론을 위한 어텐션 기반 시맨틱 통신</div>
+<div class="tags">분류　협력 추론　·　ViT　·　어텐션　·　패치 선택　·　엔트로피</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 귀상어로 잘못 본 사진</a>
+<a href="#s2">2. 큰 모델 하나를 반으로 자르지 않은 이유</a>
+<a href="#s3">3. 첫 번째 문턱은 사진 전체에 걸린다</a>
+<a href="#s4">4. 두 번째 문턱은 사진 안에 걸린다</a>
+<a href="#s5">5. 몇 조각을 보내야 충분할까</a>
+<a href="#s6">6. 두 규칙을 합치면</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Jiwoong Im · Nayoung Kwon · Taewoo Park · Jiheon Woo · Jaeho Lee · Yongjune Kim</dd><dt>발표</dt><dd>IEEE IoT Journal · 2024</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/JIOT.2024.3440313">Attention-Aware Semantic Communications for Collaborative Inference</a></dd></dl></aside>
+</div>
+<div class="lead">작은 분류기가 오답을 냈다면, 그 분류기가 눈여겨본 부분도 버려야 할까?</div>
+<div class="flow"><div><b>01</b>단말의 소형 ViT 추론</div><div><b>02</b>엔트로피로 전송 판단</div><div><b>03</b>필요할 때만 패치 선택</div><div><b>04</b>서버의 대형 ViT 재분류</div></div>
+<h2 id="s1"><a href="#toc">1.</a>귀상어로 잘못 본 사진</h2><div class="ref">원문 Ⅲ~Ⅳ · 그림 3</div>
+<p>논문 그림 3의 단말은 백상아리 사진을 보고 귀상어라고 답했다. 그런데 단말이 중요하다고 고른 조각들만 서버에 보냈더니 서버는 백상아리라고 맞혔다.</p>
+<p>작은 모델은 상어의 종을 틀렸어도 화면 어디를 봐야 하는지는 제법 잘 짚었다. 저자들은 이 관찰을 두 가지 결정으로 나눈다. <b>단말의 답을 그대로 쓸 것인가?</b> 서버를 불러야 한다면 <b>사진의 어느 부분을 보여 줄 것인가?</b> 같은 모델을 한 번 돌려 두 질문의 단서를 모두 얻는다.</p>
+<h2 id="s2"><a href="#toc">2.</a>큰 모델 하나를 반으로 자르지 않은 이유</h2><div class="ref">원문 Ⅰ~Ⅲ · 그림 1~2</div>
+<p>신경망을 단말과 서버에 나눠 놓으면 단말은 중간 출력을 보내고 서버는 다음 층부터 계산한다. 이 방식으로 통신량까지 줄이려면 중간 출력이 충분히 작아져야 한다. 그런데 논문이 다룬 비전 트랜스포머(ViT)는 인코더 블록을 여러 번 지나도 토큰 수와 임베딩 차원이 유지된다. 분할 위치를 뒤로 옮긴다고 전송량이 저절로 줄어들지 않는다.</p>
+<p>그래서 양쪽에 각각 분류를 끝낼 수 있는 모델을 둔다. 단말은 작은 DeiT-Ti, 서버는 큰 DeiT-B다. 서버가 요청을 받으면 자기 모델의 입력부터 다시 시작한다.</p>
+<table>
+<tr><th>항목</th><th>단말</th><th>서버</th></tr>
+<tr><td>입력</td><td>원본 이미지 x 전체</td><td>필요할 때 전달받은 선택 패치 x̃</td></tr>
+<tr><td>계산</td><td>자체 분류, 확신도 산출, 패치 점수 산출</td><td>선택된 패치로 독립적인 분류</td></tr>
+<tr><td>전달하는 값</td><td>선택한 이미지 조각과 위치 정보</td><td>최종 분류 결과</td></tr>
+</table>
+<p>여기서 보내는 것은 <b>원본 이미지의 패치</b>다. 단말 내부의 어텐션 값은 패치를 고르는 기준이 되고, 마지막 층의 중간 임베딩을 서버가 이어 계산할 필요는 없다.</p>
+<h2 id="s3"><a href="#toc">3.</a>첫 번째 문턱은 사진 전체에 걸린다</h2><div class="ref">원문 Ⅲ · 알고리즘 1 · Ⅴ · 식 (11)~(13)</div>
+<p>단말이 출력한 클래스 확률을 p라 하자. 확률이 한 클래스에 몰렸다면 그대로 답하고, 판단이 불확실하면 전송한다. 이를 불확실성 g(x)가 η 이상일 때만 서버를 호출하는 규칙으로 표현한다. 이 시점의 단말은 실제 정답을 모른다.</p>
+<div class="eq">섀넌 엔트로피　gₛ = −∑ᵧ pᵧ log₂ pᵧ<br>최소 엔트로피　gₘ = −log₂ maxᵧ pᵧ</div>
+<p>둘 다 엔트로피인데 두 번째 식에는 합이 없다. 이 차이가 왜 중요한지 논문은 클래스가 세 개인 예로 설명한다.</p>
+<table>
+<tr><th>소프트맥스 출력</th><th>섀넌 엔트로피</th><th>최소 엔트로피</th></tr>
+<tr><td>0.5, 0.5, 0</td><td>1</td><td>1</td></tr>
+<tr><td>0.773, 0.1135, 0.1135</td><td>약 1</td><td>약 0.372</td></tr>
+</table>
+<p>첫 사진은 1등이 공동이다. 둘째 사진은 한 클래스가 앞선다. 섀넌 엔트로피가 거의 같은 두 사례를 최댓값 기준은 구별한다. 저자들이 최종 전송 판단에 최소 엔트로피를 사용하는 이유다.</p>
+<details><summary>최소 엔트로피의 문턱을 확률로 바꾸면</summary><p>−log₂ p<sub>max</sub> ≥ ηₘ은 p<sub>max</sub> ≤ 2<sup>−ηₘ</sup>과 같다. ηₘ을 높이면 서버를 부르는 조건이 까다로워진다. 기준 아래에서 단말이 답을 확정하면 다음 절의 패치 선별과 전송은 생략한다.</p></details>
+<h2 id="s4"><a href="#toc">4.</a>두 번째 문턱은 사진 안에 걸린다</h2><div class="ref">원문 Ⅳ-A · 그림 4~6 · 식 (10)</div>
+<p>서버의 도움이 필요하다고 결정해도 어느 조각이 중요한지는 클래스 확률만으로 알 수 없다. 이번에는 단말의 마지막 트랜스포머 층으로 돌아간다. 최종 분류에 쓰이는 클래스 토큰이 각 패치에서 정보를 모을 때의 가중치를 살핀다.</p>
+<div class="eq"> aʰ = softmax(q<sub>cls</sub>ʰ (K<sub>patch</sub>ʰ)ᵀ / √D<sub>h</sub>)<br>āⱼ = (1/H) ∑ₕ aⱼʰ</div>
+<p>클래스 토큰의 질의 벡터 하나와 패치들의 키를 내적하면 헤드 하나당 패치 수만큼 점수가 나온다. 헤드 H개의 결과를 같은 패치끼리 평균한다. 이렇게 하면 마지막 층에서 패치마다 한 점씩 남는다. 모든 층과 모든 토큰 쌍의 평균을 내는 방식과 구별된다.</p>
+<details><summary>분류를 더 잘하는 큰 모델이 위치도 더 잘 짚을까?</summary><p>그림 5~6에서 저자들은 큰 모델이 배경 패치에 높은 점수를 주는 경우를 보였다. 정보가 적은 토큰을 전역 정보 저장에 재활용한다는 기존 연구의 설명을 인용한다. 분류에 유용해진 내부 토큰과 그 토큰이 처음 자리했던 원본 배경 조각의 쓰임이 달라질 수 있다는 뜻이다. 여러 층을 누적하는 어텐션 롤아웃은 점수가 더 균일해지는 경향 때문에 마지막 층 평균을 채택했다.</p></details>
+<h2 id="s5"><a href="#toc">5.</a>몇 조각을 보내야 충분할까</h2><div class="ref">원문 Ⅳ-B · 그림 4, 7</div>
+<p>점수가 가장 높은 패치를 고르는 것까지는 간단하다. 끝내는 조건이 문제다. 피사체가 작으면 몇 조각에 점수가 몰리고 화면을 크게 차지하면 여러 조각으로 퍼진다.</p>
+<table>
+<tr><th>선택법</th><th>언제 멈추는가</th><th>고정되는 양</th></tr>
+<tr><td>상위 k개</td><td>점수가 높은 순으로 k개를 채우면</td><td>패치 수</td></tr>
+<tr><td>개별 문턱</td><td>āⱼ가 δ를 넘는 패치만 남기면</td><td>한 패치의 통과 기준</td></tr>
+<tr><td>누적 문턱</td><td>높은 점수부터 더해 δ<sub>sum</sub> 이상이 되면</td><td>확보하려는 점수의 최소 합</td></tr>
+</table>
+<div class="eq"> k* = min { k ∣ ∑<sub>j=1</sub><sup>k</sup> ā<sub>(j)</sub> ≥ δ<sub>sum</sub> }　　 ā₍₁₎ ≥ ā₍₂₎ ≥ …</div>
+<p>그림 4에서 누적 기준을 0.94로 맞추자 되새 사진은 35개, 눈표범 사진은 124개가 선택됐다. 0.94는 전체 패치의 94%를 보내겠다는 비율이 아니다. <b>몇 장이 되든 점수 합이 0.94에 도달하는 곳에서 멈춘다.</b></p>
+<h2 id="s6"><a href="#toc">6.</a>두 규칙을 합치면</h2><div class="ref">원문 Ⅲ · 알고리즘 1 · 식 (9) · Ⅵ-A</div>
+<ol>
+<li><b>단말 추론.</b> 사진을 한 번 분류해 클래스 확률과 마지막 층 어텐션을 얻는다. 단말의 예측을 일단 최종 답으로 둔다.</li>
+<li><b>전송 생략 또는 요청.</b> g(x)가 η보다 작으면 종료한다. 그 외에는 선택한 원본 패치와 위치를 서버에 보낸다. 논문은 위치를 알리는 방법으로 패치당 선택 여부 1비트를 제시한다.</li>
+<li><b>서버 추론.</b> 서버는 선택된 패치만 분류하고 결과를 돌려준다. 단말은 처음에 적어 둔 답을 서버의 답으로 바꾼다.</li>
+</ol>
+<p>전송하지 않은 사진의 비용은 0, 보낸 사진은 선택한 패치 수 Ñ을 전체 N으로 나눈 값이다. 전송 문턱은 서버에 가는 사진 수를, 누적 문턱은 한 번 갈 때의 짐 크기를 바꾼다. 논문이 제시한 DeiT-B 연산량 144ND² + 24N²D에서 N도 Ñ으로 줄어든다.</p>
+<details><summary>실험 요약 · 원문 Ⅵ</summary><p>ImageNet의 224×224 영상을 196개 패치로 나눠 평가했다. 최소 엔트로피 문턱 0.8과 누적 문턱 0.97을 함께 쓴 조건에서 저자들은 전체 패치 전송 대비 통신량 68% 절감과 분류 정확도 80.84%를 보고했다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/JIOT.2024.3440313">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>

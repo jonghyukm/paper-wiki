@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDJCM, 학습할 때 잠시 치워 두는 변조기 | 논문위키</title>
+<meta name="description" content="복소평면의 정해진 점만 보낼 수 있는데, 점을 고르는 연산에서 기울기가 끊기면 송신기를 어떻게 학습할까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/TCOMM.2024.3511949" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE TCOM　·　2025</small>
+<h1>MDJCM, 학습할 때 잠시 치워 두는 변조기</h1>
+<div class="sub">아날로그에서 디지털로, 시맨틱 통신을 위한 다중 차수 디지털 결합 부호화·변조</div>
+<div class="tags">분류　디지털 시맨틱 통신　·　JSCC　·　QAM　·　엔트로피 모델　·　이미지 복원</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 출력값이 성상점 사이에 떨어지면</a>
+<a href="#s2">2. 이미지 압축기가 전송 길이를 정하는 과정</a>
+<a href="#s3">3. 실제로 전파를 타는 경로</a>
+<a href="#s4">4. 무선 잡음 앞뒤로 잡음을 하나씩 더한다</a>
+<a href="#s5">5. 차수와 SNR을 한 모델에 알려 주는 법</a>
+<a href="#s6">6. 본문에서는 두 단계, 알고리즘에서는 세 단계</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Guangyi Zhang · Pujing Yang · Yunlong Cai · Qiyu Hu · Guanding Yu</dd><dt>발표</dt><dd>IEEE TCOM · 2025</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/TCOMM.2024.3511949">From Analog to Digital Multi-Order Digital Joint Coding-Modulation for Semantic Communication</a></dd></dl></aside>
+</div>
+<div class="lead">복소평면의 정해진 점만 보낼 수 있는데, 점을 고르는 연산에서 기울기가 끊기면 송신기를 어떻게 학습할까?</div>
+<div class="flow"><div><b>01</b>잠재 특징과 확률 추정</div><div><b>02</b>가변 길이 결합 부호화</div><div><b>03</b>M진 QAM 전송·복조</div><div><b>04</b>잡음 제거와 영상 합성</div></div>
+<h2 id="s1"><a href="#toc">1.</a>출력값이 성상점 사이에 떨어지면</h2><div class="ref">원문 Ⅰ · Ⅱ · 그림 1</div>
+<p>이미지를 받아 복소수를 내놓는 신경망이 있다. 연속값을 그대로 보낼 수 있다면 그 복소수가 곧 송신 심벌이다. 디지털 변조기를 쓰면 후보는 유한하다. 출력이 조금 움직여도 같은 성상점이 뽑히다가 경계를 넘는 순간 답이 바뀐다. 보통의 미분으로는 어느 방향으로 움직여야 좋은지 알기 어렵다.</p>
+<p>저자들이 다루는 조건은 하나 더 있다. <b>변조 차수 M과 채널 SNR이 달라져도 같은 모델을 쓴다.</b> 송신기가 내보낼 길이는 이미지에 따라 바뀌고, 그 길이 안에서 쓸 수 있는 성상점은 M에 따라 바뀐다. 두 문제를 맡는 모듈이 다르다.</p>
+<h2 id="s2"><a href="#toc">2.</a>이미지 압축기가 전송 길이를 정하는 과정</h2><div class="ref">원문 Ⅱ-A~B · Ⅳ-A~B · 그림 1, 3~4</div>
+<p>분석 변환 gₐ가 이미지 x를 잠재 표현 y로 바꾼다. 보조 잠재변수 z를 쓰는 하이퍼프라이어는 각 위치의 특징 벡터 yᵢ가 얼마나 나올 법한지 추정한다. 확률이 작은 값은 부호화할 때 긴 설명이 필요하다. 논문은 그 설명 길이를 전송 차원을 정하는 데 쓴다.</p>
+<div class="eq">Iᵢ = −log P(ŷᵢ ∣ ẑ)　　 kᵢ = Q(η Iᵢ)</div>
+<p>Q는 길이를 허용된 이산값으로 바꾸는 연산이고 η는 정보량을 심벌 벡터 길이로 환산하는 계수다. 드물게 나오는 벡터에는 길게, 예측하기 쉬운 벡터에는 짧게 배정한다. 이때부터 이미 위치별 전송량이 다르다.</p>
+<p>한 번에 kᵢ개만 남기면 중간 특징을 대거 잃을 수 있다. 저자들은 줄이는 시점을 두 번으로 나눈다. 중간에서 한 번, 남은 특징이 처리된 뒤 다시 한 번이다.</p>
+<table>
+<tr><th>단계</th><th>남기는 길이</th><th>마스크 형태</th></tr>
+<tr><td>첫 축소</td><td>kᵢ¹ = Q(η₁ Iᵢ)</td><td>앞 kᵢ¹개가 1, 나머지가 0</td></tr>
+<tr><td>최종 축소</td><td>kᵢ² = Q(η₂ Iᵢ), η₁ > η₂</td><td>더 짧은 앞부분만 유지</td></tr>
+</table>
+<details><summary>소스 부호기에서 배운 확률은 어디에 또 쓰이는가?</summary><p>소스 부호기 자체를 훈련할 때는 주 잠재변수와 보조정보의 예상 부호 길이 R에 복원 왜곡을 더한다. 학습 중 양자화 자리에 균일 잡음을 넣고 실제 압축 때는 양자화한다. 이 장치가 뒤에서 디지털 변조와 복조를 다루는 출발점이 된다.</p></details>
+<h2 id="s3"><a href="#toc">3.</a>실제로 전파를 타는 경로</h2><div class="ref">원문 Ⅱ-B · 식 (7)~(9) · 그림 2</div>
+<p>결합 부호기는 y를 받아 전송 길이가 조절된 연속 벡터 s를 만든다. 변조기 qₐ가 각 값을 M진 성상점에 대응시키고, 전력 제약을 만족하는 심벌 ŝ를 무선 채널에 넣는다. 채널 이득 h와 가우스 잡음 n을 거쳐 수신한 뒤 복조기 qₛ가 다시 이산 판정을 한다.</p>
+<div class="eq">ŝ = qₐ(s, M)　　 s̃ = hŝ + n　　 s̄ = qₛ(s̃, M)</div>
+<p>정사각 QAM의 가로축만 떼어 보면 등간격으로 놓인 유한한 눈금이다. 세로축도 똑같다. 인접한 두 눈금의 거리가 2d라면 가장 바깥 눈금은 ±(√M−1)d다. 저자들은 부호기 출력을 이 범위로 제한한다. 그러고 보면 변조기는 <b>범위와 간격이 정해진 양자화기</b>처럼 작동한다.</p>
+<h2 id="s4"><a href="#toc">4.</a>무선 잡음 앞뒤로 잡음을 하나씩 더한다</h2><div class="ref">원문 Ⅲ-A~B · 식 (9)~(13)</div>
+<p>그렇다면 소스 부호기에서 양자화를 훈련하던 방법을 두 번 쓰면 어떨까? 변조기와 복조기 자리에 각각 균일 잡음을 더한다. 중간에 놓인 무선 채널은 그대로 통과한다.</p>
+<div class="eq">ô = s + u₁　　 õ = hô + n　　 ō = õ + u₂<br>u₁, u₂ ∼ U(−d, d)</div>
+<table>
+<tr><th>항</th><th>어디서 들어오는가</th><th>크기를 정하는 기준</th></tr>
+<tr><td>u₁</td><td>송신 성상점 선택의 대체 연산</td><td>변조 차수와 전력으로 정한 d</td></tr>
+<tr><td>n</td><td>실제 모형의 무선 채널</td><td>채널 잡음 분산</td></tr>
+<tr><td>u₂</td><td>수신 판정의 대체 연산</td><td>같은 눈금 간격의 절반 d</td></tr>
+</table>
+<p>잡음을 한 번 뽑아 더하는 연산은 입력에 대한 기울기를 전달한다. 이렇게 송신기까지 학습 신호를 보내는 동안에도 M이 달라지면 잡음의 폭이 바뀐다.</p>
+<details><summary>Ⅲ-B에서 안쪽 점과 바깥쪽 점을 나눠 계산한 이유</summary><p>저자들은 실수축과 허수축을 분리해 이산 판정 확률과 연속 대체 출력의 분포를 비교한다. 안쪽 점은 양쪽 이웃과의 중간점 사이가 판정 구간이다. 끝점에서는 바깥 방향으로 아무리 멀리 벗어나도 끝점으로 판정된다. 경계에서 잘리는 효과와 실제 판정의 결정론적 성질은 균일 잡음만으로 완전히 재현되지 않는다. 이 차이가 뒤의 미세조정으로 이어진다.</p></details>
+<h2 id="s5"><a href="#toc">5.</a>차수와 SNR을 한 모델에 알려 주는 법</h2><div class="ref">원문 Ⅳ-C · 그림 4~5</div>
+<p>변조 조건 모듈 MCM에는 이산적인 변조 차수를, SNR 조건 모듈 SCM에는 다층 퍼셉트론을 거친 SNR 정보를 넣는다. 이를 중간 특징에 반영해 결합 부호기와 복호기가 현재 조건에 맞춰 동작하게 한다. M을 입력받는다는 점에서 이 논문의 문제는 매 순간 최적 M을 고르는 문제와 구별된다.</p>
+<p>분석·합성 변환과 결합 부호기·복호기에는 Swin 트랜스포머 블록을 쓴다. 수신단의 터보 디코더는 1차원 합성곱과 선형층으로 구성된 여러 복호 층을 거쳐 수신 신호의 잡음을 줄인다.</p>
+<h2 id="s6"><a href="#toc">6.</a>본문에서는 두 단계, 알고리즘에서는 세 단계</h2><div class="ref">원문 Ⅲ-C · Ⅳ-D · 알고리즘 1</div>
+<p>소스 부호기의 준비 운동까지 세면 세 단계다. 디지털 결합 부호화 부분만 떼어 보면 대체 학습과 실제 판정에 맞춘 미세조정 두 단계가 남는다.</p>
+<ol>
+<li><b>소스 부호기 예열.</b> 전송률과 복원 왜곡으로 분석·합성 변환과 확률 모형을 먼저 학습한다. 위치별 길이를 계산할 근거가 여기서 생긴다.</li>
+<li><b>대체 경로로 전체 학습.</b> SNR과 M을 뽑고 이에 맞춰 d를 계산한다. 두 균일 잡음을 통과한 복원 오차와 소스 부호기의 복원 오차를 함께 반영한다.</li>
+</ol>
+<div class="eq"> L = R + λ [ D(x, x̂) + D(x, x̂<sub>MD</sub>) ]</div>
+<ol>
+<li><b>실제 판정으로 수신기 조정.</b> 송신 파라미터를 고정한다. 순방향에는 이산 판정을 쓰고 역방향에서는 기울기를 통과시키는 STE를 이용해 수신 측을 미세조정한다. 앞에서 얻은 송신 표현을 유지하면서 복호기가 실제로 보게 될 입력에 맞추는 단계다.</li>
+</ol>
+<details><summary>실험 요약 · 원문 Ⅴ</summary><p>저자들은 여러 변조 차수와 SNR에서 영상 복원과 대역폭 사용량을 평가하고, 대체 학습 및 미세조정의 효과를 비교했다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/TCOMM.2024.3511949">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>

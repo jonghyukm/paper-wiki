@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sDMCM, 네 비트를 틀리고도 더 가까운 답 | 논문위키</title>
+<meta name="description" content="한 비트만 틀린 12 → 4와 네 비트가 전부 틀린 7 → 8 중 어느 쪽이 더 큰 오류일까?">
+<style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<header id="top"><div><a href="../index.html">논문위키</a><a href="https://doi.org/10.1109/JIOT.2025.3545667" target="_blank" rel="noopener">원문 보기 ↗</a></div></header>
+<main>
+<small>IEEE IoT Journal　·　2025</small>
+<h1>sDMCM, 네 비트를 틀리고도 더 가까운 답</h1>
+<div class="sub">시맨틱 통신을 위한 디지털 변조 성상도 매핑</div>
+<div class="tags">분류　디지털 시맨틱 통신　·　PAM　·　QAM　·　성상도　·　비트 인터리빙</div>
+<div class="intro">
+<nav id="toc"><strong>목차</strong><a href="#s1">1. 네 자리 모두 틀렸는데 오차는 1이다</a>
+<a href="#s2">2. 디지털 구간이 생기면서 추가된 두 번의 번역</a>
+<a href="#s3">3. 한 값이 한 점에 꼭 맞는 경우</a>
+<a href="#s4">4. 값이 더 길면 나눈다</a>
+<a href="#s5">5. 성상점 쪽이 더 넓으면 섞는다</a>
+<a href="#s6">6. 전이 확률 하나로 두 성적표를 만드는 법</a></nav>
+<aside><b>논문 정보</b><dl><dt>저자</dt><dd>Lei Teng · Wannian An · Chen Dong · Xiaodong Xu</dd><dt>발표</dt><dd>IEEE IoT Journal · 2025</dd><dt>원문</dt><dd><a href="https://doi.org/10.1109/JIOT.2025.3545667">sDMCM — A Semantic Digital Modulation Constellation Mapping Scheme for Semantic Communication</a></dd></dl></aside>
+</div>
+<div class="lead">한 비트만 틀린 12 → 4와 네 비트가 전부 틀린 7 → 8 중 어느 쪽이 더 큰 오류일까?</div>
+<div class="flow"><div><b>01</b>특징을 n비트로 양자화</div><div><b>02</b>자릿값에 따라 재배열</div><div><b>03</b>PAM 또는 QAM 전송</div><div><b>04</b>역배열과 수치 복원</div></div>
+<h2 id="s1"><a href="#toc">1.</a>네 자리 모두 틀렸는데 오차는 1이다</h2><div class="ref">원문 Ⅱ · 그림 2~4 · 표 Ⅰ</div>
+<p>논문 그림 2에는 두 가지 오답이 나온다. 어느 쪽의 전송 오차가 더 작은지 답하려면 먼저 채점표부터 골라야 한다.</p>
+<table>
+<tr><th>보낸 비트 → 받은 비트</th><th>틀린 자리</th><th>복원된 수치</th><th>제곱오차</th></tr>
+<tr><td>1100 → 0100</td><td>1개</td><td>12 → 4</td><td>64</td></tr>
+<tr><td>0111 → 1000</td><td>4개</td><td>7 → 8</td><td>1</td></tr>
+</table>
+<p>첫째 줄은 맨 앞 한 자리만 바뀌었다. 그 한 자리가 8이다. 둘째 줄은 모든 자리가 바뀌었지만 십진수에서는 바로 옆 숫자로 넘어갔다. <b>비트 오류를 채점하면 첫째 줄이, 디코더에 넣을 숫자를 채점하면 둘째 줄이 이긴다.</b></p>
+<p>저자들은 영상 인코더의 출력에서 같은 자릿수의 비트들을 뒤집어 보기도 했다. 똑같은 수의 비트를 바꿔도 어느 자리를 건드렸는지에 따라 복원 영상이 달라졌다. 이 관찰에서 성상점의 이웃을 어떤 기준으로 정할지라는 문제가 나온다.</p>
+<h2 id="s2"><a href="#toc">2.</a>디지털 구간이 생기면서 추가된 두 번의 번역</h2><div class="ref">원문 Ⅱ · 식 (1)~(2)</div>
+<p>시맨틱 인코더 Φ는 원본 X를 연속 특징 X̂로 바꾼다. 디지털 구간을 거치려면 먼저 양자화한 수 X<sub>Q</sub>를 이진수 X<sub>b</sub>로 표현하고, 다시 변조기 M으로 물리적 좌표 X<sub>M</sub>를 정한다. 수신기는 성상점을 판정하고 비트를 재조립한 다음 실수 특징 Ŷ로 되돌려 의미 디코더에 넣는다.</p>
+<p>이 구조에서는 두 길이가 독립적으로 정해진다. <b>n은 원래 값 한 개를 적는 자릿수</b>이고 <b>m은 PAM 성상점 한 개가 받는 자릿수</b>다. 2ᵐ-PAM의 후보는 2ᵐ개다. 이 둘이 같을 때부터 살펴보면 뒤의 인터리빙 규칙을 이해하기 쉽다.</p>
+<h2 id="s3"><a href="#toc">3.</a>한 값이 한 점에 꼭 맞는 경우</h2><div class="ref">원문 Ⅲ-A · 그림 5</div>
+<p>그레이 매핑은 이웃한 두 점의 비트 표기가 한 자리만 다르게 한다. 그런데 그 한 자리가 맨 앞자리일 수도 있다. sDMCM은 정수 0, 1, 2, … 순으로 왼쪽부터 점을 채운다. i가 양자화된 정수이고 점 사이 거리가 2d이면 좌표는 다음과 같다.</p>
+<div class="eq"> M(i) = (2i + 1 − 2ᵐ)d　　 0 ≤ i ≤ 2ᵐ−1</div>
+<table>
+<tr><th>16-PAM의 가운데 네 점</th><th>−3d</th><th>−d</th><th>+d</th><th>+3d</th></tr>
+<tr><td>정수 i</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+<tr><td>비트 표기</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td></tr>
+</table>
+<p>가운데 경계를 넘는 순간 비트 네 개가 모두 뒤집힌다. 앞에서 본 바로 그 7과 8이다. 대신 어느 이웃으로 한 칸을 넘어가도 정수 차이는 1이다. 이 성질은 n = m에서 한 값이 한 점에 대응하기 때문에 생긴다.</p>
+<h2 id="s4"><a href="#toc">4.</a>값이 더 길면 나눈다</h2><div class="ref">원문 Ⅲ-B · 그림 6~7 · 알고리즘 1</div>
+<p>n = 4, m = 2라면 네 자리를 앞의 두 자리와 뒤의 두 자리로 나눠 두 번 전송하면 끝이다. 저자들이 알고리즘 한 편을 할애한 것은 4비트 값을 3비트씩 전송할 때처럼 딱 나눠지지 않는 경우다.</p>
+<ol>
+<li><b>먼저 반복 단위를 잡는다.</b> J = lcm(n,m)비트를 모으면 J/n개의 값이 J/m개의 변조 라벨에 빈틈없이 들어간다. 4와 3의 경우 12비트, 즉 값 세 개와 8-PAM 심벌 네 개다.</li>
+<li><b>온전한 m비트 묶음을 보낸다.</b> 그림 7에서 첫 값 A의 상위 세 비트 A₁ A₂ A₃를 첫 심벌에 싣는다. 아래첨자 1이 최상위 비트다. A₄ 하나가 남는다.</li>
+<li><b>남은 자리의 위치를 정한다.</b> 나머지 S가 m/2 이하이면 남은 비트를 다음 라벨의 하위 쪽에 놓고 다음 값의 상위 비트로 앞을 채운다. 따라서 두 번째 라벨은 B₁ B₂ A₄다. S가 m/2보다 크면 남은 묶음을 상위 쪽에 두고 다음 값의 하위 비트로 뒤를 채운다.</li>
+</ol>
+<details><summary>그림 7의 마지막 두 심벌까지 펼치기</summary><p>B에는 B₃ B₄가 남았다. 이번에는 2가 3/2보다 크므로 세 번째 라벨은 B₃ B₄ C₄가 된다. 남은 C₁ C₂ C₃가 네 번째다. A, B, C의 각 비트가 한 번씩 등장하며, 수신기는 같은 규칙을 거꾸로 적용한다.</p></details>
+<h2 id="s5"><a href="#toc">5.</a>성상점 쪽이 더 넓으면 섞는다</h2><div class="ref">원문 Ⅲ-C · 그림 8~10 · 알고리즘 2</div>
+<p>이번에는 n = 4, m = 8이다. 두 값을 한 점에 실을 수 있다. 단순하게 A 네 자리 다음 B 네 자리를 이어 붙이면 B의 최상위 자리까지 라벨의 뒷부분으로 밀린다. 저자들은 같은 자릿수끼리 먼저 모은다.</p>
+<div class="eq"> A₁ B₁　A₂ B₂　A₃ B₃　A₄ B₄</div>
+<p>일반적으로 G = m/n이 정수이면 G개 값의 최상위 비트부터 차례로 읽는다. 정수가 아니면 이번 심벌에 완전히 들어가는 값의 개수와 남는 칸 수를 구한다. 그림 9의 n = 2, m = 5에서는 두 값 전부와 세 번째 값의 한 자리를 쓴다. 다음 심벌은 세 번째 값의 남은 자리까지 포함한다. 두 심벌에 다섯 값이 들어가면 같은 패턴이 반복된다.</p>
+<p>QAM에서는 이 PAM을 가로축과 세로축에 각각 하나씩 놓는다. 한 축에 m비트이므로 한 점에는 2m비트가 들어간다. 원문 그림 10은 4-PAM 두 축으로 16-QAM을 구성한다.</p>
+<h2 id="s6"><a href="#toc">6.</a>전이 확률 하나로 두 성적표를 만드는 법</h2><div class="ref">원문 Ⅳ-A~B · 식 (12)~(25)</div>
+<p>가우스 잡음 채널에서 i를 보냈는데 j로 검출될 확률을 P(j|i)라 하자. 최대우도 판정의 경우 안쪽 점은 좌우 거리 d 안의 구간, 양 끝점은 한쪽 끝이 무한대로 열린 구간이다. 각 구간에서 가우스 밀도를 적분하면 전이 확률을 구할 수 있다.</p>
+<div class="eq"> n = m일 때　MSE = ∑ᵢ P(i) ∑ⱼ P(j∣i) (i−j)²</div>
+<p>같은 전이표에서 특정 비트가 바뀐 경우만 더하면 그 자리의 BER이 된다. 수치 오차를 셀 때는 입력값의 등장 확률 P(i)도 반영한다. 여러 심벌에 한 값이 흩어진 경우에는 각 부분의 판정 결과를 조합해 원래 값을 재구성하고 인터리빙 한 주기의 값들에 대해 오차를 평균한다.</p>
+<details><summary>실험 요약 · 원문 Ⅴ</summary><p>논문은 수치 MSE와 자릿수별 BER의 이론식을 모의실험과 대조했다. 이어 영상 복원과 산업용 영상 통신에서 그레이 매핑 등과 비교했다.</p></details>
+<footer><a href="#toc">목차로 돌아가기</a>　·　<a href="https://doi.org/10.1109/JIOT.2025.3545667">원문 열기 ↗</a><br>첨부 논문의 한국어 해설입니다. 원문 절 번호를 따라가며 읽을 수 있도록 일부 식의 기호와 첨자를 간소화했습니다.</footer>
+</main><a class="up" href="#top" aria-label="맨 위로">↑</a>
+</body></html>
