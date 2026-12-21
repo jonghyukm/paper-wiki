@@ -1,0 +1,96 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OFDM을 만난 Deep JSCC | 논문위키</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:#f1f3f5;color:#24292d;font:16px/1.85 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:#008275;color:white}header div,main{max-width:970px;margin:auto}header div{padding:8px 4%;font-size:21px;font-weight:bold}header a{float:right;color:white;font-size:14px;margin-top:7px}main{background:white;border:1px solid #d6dcdf;padding:3% 4% 7%}a{color:#086ecb;text-decoration:none}a:hover{text-decoration:underline}h1{line-height:1.35;margin:.3em 0;font-size:2em}small,footer,figcaption{font-size:.86em;color:#56616b}aside,nav,details{border:1px solid #cbd3d7;padding:10px 17px;margin:15px 0}aside{font-size:14px;padding:4px 12px}section{display:flex;gap:5%;justify-content:space-between;align-items:flex-start}nav{min-width:37%;line-height:1.95;font-size:15px}nav b{font-size:18px}table{border-collapse:collapse;font-size:15px;margin:16px 0;width:100%;line-height:1.55;font-variant-numeric:tabular-nums}td,th{border:1px solid #c6d0d3;padding:7px 10px;text-align:center}th{background:#eaf4f2}caption,.info th{background:#008275;color:white;font-weight:bold;padding:8px}.info{width:53%;border:2px solid #008275}.info th{width:24%}.info td{text-align:left}h2,h3{border-bottom:1px solid #ccd1d3;line-height:1.5;padding:6px 0;margin-top:1.55em}h2{font-size:1.55em}h2 a,h3 a{margin-right:10px}blockquote{margin:18px 0;padding:13px 18px;border:1px dashed #a8b4b6;border-left:5px solid #008275;background:#f6f8f9}summary{font-weight:bold;color:#006c61;cursor:pointer}details[open] summary{margin-bottom:12px}del{color:#838b90}sup{line-height:0;font-size:12px}figure{margin:1em 0}figcaption{text-align:center}p{margin:1em 0}.eq{background:#edf6f5;text-align:center;padding:10px;font:italic 1.12em Georgia,serif}.up{position:fixed;right:12px;bottom:15px;background:#00776b;color:white;padding:5px 16px;border-radius:4px}footer{border-top:1px solid #bbb;margin-top:2em;padding-top:1em}li{margin-bottom:7px}:target{background:#fff5cc}@media(max-width:720px){section{display:block}.info,nav{width:100%}main{padding:15px}table{font-size:13px}td,th{padding:6px 4px}h1{font-size:1.7em}h2{font-size:1.32em}}@media print{.up{display:none}details>*{display:block}table,blockquote{break-inside:avoid}}
+</style><header id="top"><div><a href="#ref">원문 보기 ↗</a>논문위키</div></header><main>
+<h1>OFDM을 만난 Deep JSCC</h1>
+<small>다중경로 페이딩 채널을 위한 OFDM 기반 심층 소스·채널 결합 부호화</small>
+<aside>분류　<a href="#a">무선 통신</a>　|　<a href="#b">OFDM</a>　|　<a href="#e">이미지 복원</a>　|　<a href="#g">2022년 논문</a></aside>
+<section><nav id="toc"><b>목차</b><br>
+<a href="#a">1.</a> 개요<br><a href="#b">2.</a> 사진 한 장이 수신기에 오기까지<br>
+　<a href="#b1">2.1.</a> 푸리에 변환의 담당 업무<br><a href="#c">3.</a> 수신기를 고쳤더니 화질이 떨어졌다<br><a href="#d">4.</a> 파일럿은 몇 개가 적당한가<br><a href="#e">5.</a> 화질을 잃고 고양이를 얻다<br><a href="#f">6.</a> 그 밖의 실험<br><a href="#g">7.</a> 평가 및 한계<br><a href="#h">8.</a> 여담과 후속 연구 거리</nav>
+<table class="info"><caption>OFDM 기반 심층 소스·채널 결합 부호화</caption>
+<tr><th>저자</th><td>Mingyu Yang · Chenghong Bian · Hun-Seok Kim</td></tr>
+<tr><th>게재</th><td>IEEE TCCN 제8권 제2호 · 2022년 6월</td></tr>
+<tr><th>보낸 것</th><td>사진에서 뽑은 복소수 심벌</td></tr><tr><th>받고 싶은 것</th><td>원본과 최대한 닮은 사진</td></tr>
+<tr><th>고정 출연</th><td>부반송파 64개, 순환 전치 16샘플, 기본 채널 8탭</td></tr>
+<tr><th>주요 경쟁자</th><td>이미지 압축 BPG + 오류 정정 LDPC</td></tr></table></section>
+<h2 id="a"><a href="#toc">1.</a>개요</h2>
+<blockquote><b>채널을 알아내는 데 심벌을 다 써 버리면 사진은 뭘로 보내는가?</b><br><small>원문 그림 6을 한 줄로 요약하면 이렇다.</small></blockquote>
+<p>2022년에 발표된 무선 이미지 전송 논문. 사진을 전파에 실어 보내는 방법을 신경망에 가르치되, 통신 전공자가 이미 할 줄 아는 일은 어느 정도까지 직접 해 주는 게 좋은지 실험했다.</p>
+<p>가령 수신기에 고양이 사진을 보내야 한다고 하자. 일반적인 디지털 통신에서는 일단 고양이를 파일로 압축한다. 그 파일을 비트열로 받아 든 통신 장비 입장에서 이게 고양이인지, 강아지인지, 밀린 대학원생의 논문인지 알 바 아니다. 비트를 잘 살려서 반대편에 넘겨주면 된다.</p>
+<p>그런데 이 논문의 송신기에 고양이를 넣으면 곧바로 <b>복소수 배열</b>이 나온다. 수신기는 잡음이 섞인 배열로 고양이를 그려 낸다. 중간에 원본 파일과 대조할 비트열이 따로 없다. 이러면 수신기가 일을 잘했는지 누가 판정할까?</p>
+<p>일단은 원본 고양이와 픽셀별로 비교한다. 그런데 논문 중반부에 이르러 심사위원으로 <a href="#e">고양이를 알아보는 신경망</a>을 하나 더 데려오면서 이야기가 묘해진다.</p>
+<h2 id="b"><a href="#toc">2.</a>사진 한 장이 수신기에 오기까지</h2>
+<p>전파는 곧장 오기도 하고 벽에 튕겨서 오기도 한다. 먼저 온 신호에 조금 전 보낸 신호가 포개진다. 사진을 한 번 보냈는데 수신기에는 시차를 두고 여러 번 도착하는 셈이다. <del>그중 제일 잘 나온 한 장을 고르면 좋겠지만 이미 더해졌다.</del></p>
+<p>저자들은 일단 이 문제까지 통째로 신경망에 맡겨 본다. 논문 표의 맨 윗줄에 있는 ‘직접 전송’이 그것이다. 그리고 두 번째 줄부터는 익숙한 장비를 하나씩 돌려준다.</p>
+<figure><table><caption>그림 2의 송수신 과정을 순서대로 풀어 쓴 것</caption>
+<tr><th>순서</th><th>하는 일</th><th>학습 여부</th></tr>
+<tr><td>① 인코더</td><td>사진을 64개씩 묶을 복소수 심벌로 바꾼다.</td><td>학습</td></tr>
+<tr><td>② 송신기</td><td>파일럿도 준비한다. 역푸리에 변환 뒤 끝 16샘플을 앞에 복사한다.</td><td>고정 연산</td></tr>
+<tr><td>③ 무선 채널</td><td>지연된 신호들이 더해지고 잡음이 낀다.</td><td>무작위 환경</td></tr>
+<tr><td>④ 수신기</td><td>앞 16샘플을 버리고 푸리에 변환한다. 채널을 추정하고 왜곡을 보상한다.</td><td>고정 연산 + 학습 보정</td></tr>
+<tr><td>⑤ 디코더</td><td>보상한 심벌로 사진을 복원한다.</td><td>학습</td></tr></table>
+<figcaption>최종 제안 방식 기준. 채널 상태를 송신기로 돌려보내는 기능은 별도 실험에서만 켠다.</figcaption></figure>
+<p>여기서 ‘고정’은 학습 중에도 그 연산을 거친다는 뜻이다. 복원된 고양이의 귀가 뭉개지면 그 오차를 푸리에 변환과 모의 채널까지 거슬러 보내 인코더를 고친다. 미분이 가능하니 되는 일이다. 이때 바뀌는 것은 다음에 보낼 복소수 값이다. <b>벽의 반사계수가 더 착해지는 일은 없다.</b></p>
+<h3 id="b1"><a href="#toc">2.1.</a>푸리에 변환의 담당 업무</h3>
+<p>기껏 복사해 둔 16개를 수신 즉시 버린다. 아깝게 보이지만 이 복사본이 앞 심벌에서 밀려온 신호를 받아 낸다. 채널이 심벌 동안 일정하고 지연이 충분히 짧으면, 남은 64개 구간에선 신호가 블록 끝에서 앞으로 돌아오는 순환 컨볼루션으로 보인다. 이걸 푸리에 변환하면 다음 한 줄이 남는다.<sup id="r1"><a href="#n1">[1]</a></sup></p>
+<div class="eq">R[k] = H[k] X[k] + W[k]</div>
+<p>가령 17번 부반송파에 실은 값이 절반으로 줄고 90도 돌아갔다면, 17번에서 그만큼 줄고 돌아갔다는 것만 알아내면 된다. 다른 63개에 무슨 값을 실었는지 일일이 알아낼 필요가 없다. 문제는 그 ‘절반’과 ‘90도’를 수신기가 모른다는 것이다.</p>
+<details><summary>그냥 H로 나누면 되는 것 아닌가?</summary><p>H가 0.01이면 잡음도 100배가 된다. 그래서 논문의 등화기는 단위 심벌 전력을 가정할 때 다음처럼 잡음 전력을 분모에 보탠다.</p><div class="eq">X̃ = Ĥ* R / ( |Ĥ|² + σ² )</div><p>채널이 깊게 꺼진 곳에서 무작정 원래 크기로 되돌리는 일을 피하는 MMSE 등화기다. 별표는 복소켤레다. 문제는 분자와 분모 양쪽에 다 들어간 Ĥ가 애초에 틀릴 수 있다는 점이다. 다음 문단의 발단이다.</p></details>
+<h2 id="c"><a href="#toc">3.</a>수신기를 고쳤더니 화질이 떨어졌다</h2>
+<p>파일럿이란 송수신기가 미리 답을 맞춰 둔 신호다. 1을 보냈는데 0.5<i>j</i>가 왔다면 아까 그 ‘절반에 90도’라는 추측을 할 수 있다. 물론 잡음도 같이 왔다. 이제 이 추측으로 사진을 보정해 보자.</p>
+<table><caption>수신기에 기능을 하나씩 추가한 결과 · CIFAR-10</caption><tr><th>누적 구성</th><th>신호 대 잡음비 5 dB</th><th>15 dB</th></tr>
+<tr><td>직접 전송</td><td>23.493</td><td>25.604</td></tr>
+<tr><td>+ OFDM</td><td>24.611</td><td>29.361</td></tr>
+<tr><td>+ 채널 추정과 등화</td><td style="color:#bb3434"><b>24.438 ↓</b></td><td>29.848</td></tr>
+<tr><td>+ 채널 추정 보정망과 손실</td><td>25.539</td><td>30.796</td></tr>
+<tr><th>+ 등화 보정망</th><th>25.626</th><th>30.905</th></tr></table>
+<figcaption>표 I~II의 공개본 수치. 사진의 PSNR(dB)이며 높을수록 픽셀 오차가 작다. OFDM 각 행은 데이터 7개에 파일럿 1개다.</figcaption>
+<p>15 dB 열만 보면 훈훈하다. OFDM을 넣으니 무려 3.757 dB가 뛰었고, 이후 넣는 족족 오른다. 반면 왼쪽 열은 세 번째 줄에서 뒷걸음질 친다. 채널 추정과 등화를 생략하고 신경망이 수신 신호를 직접 처리할 때보다 0.173 dB 낮다.</p>
+<p>저자들의 용의자는 <b>시끄러운 환경에서 부반송파별로 따로 구한 채널 추정값</b>이다. 틀린 값을 믿고 보정한 탓에 오히려 일을 키웠다는 해석이다. 다만 이 표만으로 원인이 확정되지는 않는다. 차이도 작고 오차 막대도 없다.</p>
+<p>여기서 저자들은 추정기를 그대로 둔 채 옆에 작은 신경망을 붙인다. 기존 계산이 0.5<i>j</i>라고 하면 새 신경망은 ‘거기서 얼마를 더할지’만 내놓는다. 훈련할 때는 모의 채널의 실제 정답도 알려 준다. 등화기에도 비슷한 보정 장치를 붙인다.</p>
+<blockquote>5 dB에서 채널 추정 오차는 <b>0.250 → 0.0429</b>로 줄었다. 화질은 채널 추정 보정 단계에서 1.101 dB, 그다음 등화 보정 단계에서 0.087 dB 올랐다.</blockquote>
+<p>두 보정망이 추가한 매개변수는 각각 약 3만 2천 개로 거의 같다. 성적표는 사뭇 다르다. <del>조별 과제의 기여도 산정이 이렇게 어렵다.</del> 단, 순서가 정해진 실험이라 등화 보정망을 먼저 넣어도 고작 0.087 dB일지는 모른다.</p>
+<details><summary>채널 추정 보정망이 대체 뭘 보고 고치는가?</summary><p>보낸 파일럿, 받은 파일럿, 기존 추정값을 한꺼번에 본다. 부반송파마다 따로 계산한 첫 추정치와 달리 합성곱은 주변 값도 참고할 수 있다. 가령 64개의 주파수 응답이 겨우 8탭에서 나왔다면 이들은 서로 독립적인 난수가 아니다.</p><p>여기서 주의할 점이 있다. 이 구조가 주파수 상관성을 활용할 수 있다는 것과, 관측된 이득 전부가 그 덕이라는 것은 별개다. 이를 가리려면 같은 채널 통계를 이용하는 주파수 결합 LMMSE나 지연 영역 잡음 제거기를 함께 붙여 봐야 한다.</p><div class="eq">L = L<sub>복원</sub> + λ<sub>c</sub> L<sub>채널</sub></div><p>기본 실험은 λ<sub>c</sub> = 0.5. 복원 오차와 채널 추정 오차가 동시에 줄어들도록 학습시킨다. 원문 식 (7)~(8) 참조.</p></details>
+<h2 id="d"><a href="#toc">4.</a>파일럿은 몇 개가 적당한가</h2>
+<p>채널 추정이 그렇게 중요하다면 아예 파일럿을 더 보내면 될 일이다. 저자들도 해 봤다. 다만 이번에는 사진 한 장당 OFDM 심벌이 <b>도합 7개</b>다. 파일럿 하나를 추가할 때마다 사진을 담을 자리가 64칸씩 사라진다.<sup id="r2"><a href="#n2">[2]</a></sup></p>
+<table><caption>그림 6 · 5 dB 그래프에서 읽은 근삿값</caption><tr><th>파일럿 + 데이터</th><th>채널 추정 오차 ↓</th><th>사진 PSNR ↑</th></tr>
+<tr><td>1 + 6</td><td>0.043</td><th>25.1 dB</th></tr><tr><td>2 + 5</td><td>0.023</td><td>24.5 dB</td></tr><tr><td>3 + 4</td><td>0.016</td><td>23.9 dB</td></tr><tr><td>4 + 3</td><th>0.012</th><td>23.0 dB</td></tr></table>
+<p>맨 아래까지 가면 수신기는 전파가 지나온 길을 제법 정확히 안다. 정작 그 길로 무엇을 보냈는지는 갈수록 흐릿해진다. <b>채널 추정기 입장에서는 마지막 줄이, 사진을 기다리는 사람 입장에서는 첫 줄이 우승이다.</b></p>
+<p>15 dB에서도 순위는 같다. 앞 절에서는 사진을 담는 칸을 그대로 두고 추정기를 고쳤다. 여기서는 그 칸을 빼다가 추정기에 줬다. 겉보기에는 똑같이 채널 추정 오차를 줄인 두 실험이 서로 다른 결말을 맞은 이유다.</p>
+<details><summary>원문을 읽다가 이 대목에서 멈췄다면</summary><p>Ⅲ-B에 파일럿을 늘리면 채널 추정 오차와 PSNR이 모두 개선된다는 문장이 있다. 그런데 바로 다음 문장은 파일럿 1개가 최적이라고 한다. 그림 6의 검은 선은 양쪽 모두 우하향한다. 빨간 선인 오차도 내려간다. 따라서 그래프와 뒤의 설명을 따라 읽는 편이 일관된다. 파일럿 0개는 이 그림에서 시험하지 않았다.</p></details>
+<h2 id="e"><a href="#toc">5.</a>화질을 잃고 고양이를 얻다</h2>
+<p>흰 수염 한 가닥이 어느 픽셀에 있었는지 애매하다고 하자. 왼쪽일 확률과 오른쪽일 확률이 반반이다. 두 칸 중 하나에 새하얀 선을 찍었다가 틀리면 두 칸을 한꺼번에 틀린다. 양쪽에 회색을 반씩 칠하면?</p>
+<details><summary>회색 수염이 시험을 더 잘 보는 이유</summary><p>정답이 (1, 0) 또는 (0, 1)이다. (1, 0)으로 찍으면 제곱오차의 합은 0 아니면 2, 평균 1이다. (0.5, 0.5)로 답하면 어느 쪽이든 0.5다. 픽셀 제곱오차 시험에서는 한 번도 정답 사진에 등장하지 않은 회색 수염이 이긴다. 설명용 예시다.</p></details>
+<p>이런 흐릿함을 줄이고자 저자들은 진짜 사진과 복원 사진을 구별하는 판별기를 붙였다. 복원기는 판별기까지 속여야 한다. 이렇게 훈련한 모델을 논문에서는 JSCC-adv라 부른다. 그리고 시험 날에는 별도로 원본 사진을 보고 훈련한 분류기 ResNet-50을 불렀다.</p>
+<table><caption>표 IV · CIFAR-10, 5 dB, 파일럿 1개와 데이터 6개</caption><tr><th>전송 방식</th><th>PSNR ↑</th><th>구조 유사도 ↑</th><th>분류 정확도 ↑</th></tr>
+<tr><td>BPG + LDPC</td><td>23.433</td><td>0.750</td><td>32.30%</td></tr>
+<tr><td>기본 JSCC</td><th>25.068</th><th>0.845</th><td>64.42%</td></tr>
+<tr><td>적대적 학습 추가</td><td>24.129</td><td>0.826</td><th>74.22%</th></tr></table>
+<p>PSNR은 0.939 dB 떨어졌다. 구조 유사도까지 떨어졌다. 그런데 분류 정확도는 <b>9.80%p 올랐다.</b> 원본에서 93.62%를 맞히던 분류기가 복원 사진을 보고 내린 판정이다. 15 dB에서는 87.21%에서 87.74%로, 차이가 0.53%p까지 줄었다.</p>
+<p>정작 복원기는 고양이를 맞히라는 시험공부를 한 적이 없다. 학습 중 판별기가 물어본 건 ‘진짜 사진인가?’였고, 시험 때 분류기가 물어본 건 ‘뭐가 찍혔나?’였다. <b>두 질문이 달랐는데도 점수가 올랐다.</b> 이 절에서 제일 흥미로운 대목이다.</p>
+<p>다만 고양이라고 잘 알아봤다는 사실로 그 고양이의 수염 개수까지 정확히 복원됐다고 할 수는 없다. 고양이는 설명용 주인공이며 표는 열 개 범주 전체의 성적이다.</p>
+<h2 id="f"><a href="#toc">6.</a>그 밖의 실험</h2>
+<details><summary>6.1. 신호의 꼭대기를 잘라 버려도 되는가?　그림 8~9</summary><p>64개의 파형이 우연히 한순간에 같은 방향으로 더해지면 평균은 멀쩡해도 꼭대기가 무척 높아진다. 전력 증폭기 입장에서 달갑지 않은 OFDM의 높은 첨두 대 평균 전력비(PAPR) 문제다.</p><p>저자들은 한계선을 넘는 진폭을 잘랐다. 자르지 않으면 약 10 dB이던 PAPR을 강하게 자르면 2 dB 아래까지 누를 수 있었다. 당연히 사진도 상한다. 다만 훈련 때부터 잘린 신호를 겪어 본 모델 쪽이 배치하고 나서야 처음 가위를 만난 모델보다 덜 상했다.</p><p>의외로 이 차이를 체감하기 좋은 곳은 15 dB다. 5 dB에서는 원래 채널 잡음이 워낙 커서 잘라 낸 흔적이 덜 두드러진다.</p></details>
+<details><summary>6.2. 송신기도 채널을 알면 물 채우기를 이기는가?　그림 10</summary><p>송신기에 완벽한 채널 정보를 주고, 인코더 출력과 채널을 함께 보는 전처리 신경망을 켰다. 비교군도 만만치 않다. 채널이 좋은 곳에 전력을 더 주는 물 채우기 전력 할당을 쓰고, 그 용량만큼 오류 없이 BPG 압축 정보를 보낸다고 쳤다.</p><p>저자들은 제안 방식의 PSNR은 이 비교군과 비슷하고 구조 유사도는 더 높았다고 보고한다. 여기서 ‘채널 용량을 돌파했다’고 읽으면 곤란하다. 비교군의 사진 압축 방식은 여전히 BPG로 고정돼 있다. 게다가 이 절은 다른 실험과 달리 주파수 영역의 평균 신호 대 잡음비를 쓴다.</p></details>
+<details><summary>6.3. 시험 범위 밖에서 출제하면?　그림 12~13</summary><p>5 dB에서 배운 모델은 시끄러운 시험장에서, 15 dB에서 배운 모델은 조용한 시험장에서 더 잘했다. 8탭으로 배워서 탭 수를 바꿔 보니 8개보다 적을 때는 변화가 작았고, 더 많아지면 구조 유사도와 채널 추정 성능이 점차 나빠졌다. 이 실험으로 이동 중 도플러나 동기 오차까지 견딘다고 확대 해석할 수는 없다.</p></details>
+<details><summary>6.4. 가로세로 32픽셀짜리 사진에서만 되는 것 아닌가?　그림 14~15</summary><p>큰 사진도 해 봤다. 큰 이미지의 일부를 잘라 훈련하고 코닥 사진 24장으로 평가했다. 한 장은 768×512픽셀이고 데이터 심벌 576개에 파일럿 2개를 썼다. 앞에서 파일럿 하나가 우승했다고 해서 576개를 보낼 때도 하나만 써야 하는 건 아니다.</p><p>원문을 펼친다면 그림 15의 풀과 덤불을 먼저 보고 아래 숫자를 나중에 읽어 보자. 적대적 학습을 넣은 쪽의 질감이 마음에 들었다면, 방금 본인이 5절의 픽셀 채점표와 다른 판정을 내린 셈이다.</p></details>
+<h2 id="g"><a href="#toc">7.</a>평가 및 한계</h2>
+<p>초록의 간판은 <b>같은 화질을 내는 데 필요한 신호 대 잡음비를 약 2.5~4 dB 낮췄다</b>는 것이다. 가로축에서 읽는 차이다. 같은 신호 대 잡음비에서 사진 PSNR이 언제나 그만큼 오른다는 뜻으로 바꾸면 안 된다. 특히 저자들이 큰 이득을 관찰한 곳은 신호가 약하고 전송 기회가 적은 구간이었다.</p>
+<p>비교 대상도 살펴볼 만하다. 저자들은 BPG 압축률을 조절하고, 여러 변조 방식과 부호율 조합을 시험했다. 일부 실험에선 상대편 수신기에 채널 정답까지 줬다. 심지어 BPG 복호기가 파일을 열지 못해 사진 한 장도 안 나왔을 때도 점수를 줬다.<sup id="r3"><a href="#n3">[3]</a></sup></p>
+<p>반대로 제안 방식에도 홈그라운드가 있다. 훈련 때 채널을 직접 생성하니 실제 채널값을 정답지로 쓸 수 있고, 특정 데이터와 채널 조건에 맞춰 반복 학습할 수 있다. 실제 장비에서 똑같은 정답지를 어떻게 얻을지, 학습 때와 전혀 다른 환경에서 어느 정도 버틸지는 별도 문제다.</p>
+<p>이 논문에서 가장 깔끔한 비교는 오히려 <a href="#c">3절</a>이다. 비슷한 규모의 신경망을 놓고 어느 단계에 통신 지식을 넣었을 때 성적이 바뀌는지 볼 수 있어서다. 논문 제목의 ‘OFDM이 길을 안내한다’는 표현이 가장 잘 어울리는 부분이기도 하다.</p>
+<h2 id="h"><a href="#toc">8.</a>여담과 후속 연구 거리</h2>
+<p>이미지에도 저주파와 고주파가 있고 OFDM에도 낮은 주파수와 높은 주파수의 부반송파가 있다. 그러면 사진의 저주파는 1번 부반송파에, 고주파는 64번에 들어가는가?</p>
+<p><b>그런 약속은 없다.</b> 사진에서 말하는 주파수는 공간상 밝기가 얼마나 빠르게 바뀌는가다. OFDM의 주파수는 시간에 따라 파형이 얼마나 빨리 진동하는가다. 이 논문에서는 합성곱 인코더가 만든 복소수 배열을 OFDM 변조기에 건넨다. 사진을 가로세로로 푸리에 변환해 얻은 계수를 그대로 건네는 단계가 없다.</p>
+<blockquote><b>그런데 인코더가 알아서 그런 약속을 만들지는 않았을까?</b></blockquote>
+<p>이건 논문 밖의 질문이다. 그래도 재학습 없이 첫 단서는 찾아볼 수 있다. 같은 사진과 잡음으로 한 번씩 다시 전송하되, 이번엔 수신기의 특정 부반송파 묶음만 가려 본다. 그때마다 복원 사진에서 윤곽이 무너졌는지, 털 같은 미세 질감이 사라졌는지, 분류기 답이 바뀌었는지를 따로 기록한다.</p>
+<p>이때 채널이 유난히 나빴던 묶음과 원래부터 중요한 정보를 실었던 묶음이 헷갈리기 쉽다. 먼저 평탄한 채널에서 같은 수의 칸을 가리고, 묶음별 송신 에너지도 함께 기록하는 편이 좋다. 이후 같은 채널에서 묶음 두 개를 따로 가렸을 때와 동시에 가렸을 때를 비교한다.</p>
+<details><summary>두 묶음을 같이 잃었을 때만 고양이가 사라진다면</summary><p>가린 묶음의 집합을 S, 그때의 분류 손실을 ℓ(S)로 놓자. 네 번의 측정으로 아래 값을 계산할 수 있다.</p><div class="eq">I(A,B) = ℓ(A∪B) − ℓ(A) − ℓ(B) + ℓ(∅)</div><p>양수라면 두 묶음을 함께 잃는 피해가 개별 피해의 합보다 크다. 같은 주변 손실 확률을 유지하면서 동시 손실 확률만 바꿀 수 있는 두 묶음 소거 모형에서는, 이 값이 양수일 때 동시 손실을 줄일수록 기대 손실이 작아진다. 음수면 방향이 바뀐다.</p><p>실제 페이딩에서는 심벌이 통째로 사라지는 대신 신뢰도가 연속적으로 달라진다. 위 실험은 어느 쌍부터 주파수 분산 배치를 시험할지 고르는 용도다. 이 값 하나로 최적 배치나 의미적 중복이 증명되지는 않는다.</p></details>
+<p>결국 4절에서 수신기는 길을 더 잘 알게 됐는데 사진을 잃었고, 5절에서 수신기는 픽셀을 좀 더 틀렸는데 고양이를 더 잘 알아봤다. 다음 논문에서 무엇을 최적화할지 정하려면, 우선 수신기 뒤에 앉아 있는 게 사진을 인화할 사람인지 고양이를 세는 프로그램인지부터 정해야 한다.</p>
+<footer id="ref"><b>각주</b>
+<p id="n1"><a href="#r1">[1] ↑</a> 원문 식 (2)~(3)의 기호를 단순화했다. 동기 오차와 클리핑을 제외한 기본 모형이다.</p>
+<p id="n2"><a href="#r2">[2] ↑</a> 여기서 파일럿 하나는 부반송파 한 칸이 아니라 64칸짜리 OFDM 심벌 한 개다. 순환 전치까지 포함한 논문의 전송량은 7×(64+16)/(32×32×3) ≈ 0.182다. 3절은 합계 8개라 약 0.208이다.</p>
+<p id="n3"><a href="#r3">[3] ↑</a> 원문 Ⅲ-B. 비트 오류가 있지만 사진은 나온 사례들의 평균 PSNR과 구조 유사도를 완전 복호 실패 사례에 부여했다. BPG 헤더도 전송률 계산에서 제외했다.</p>
+<b>원문 및 관련 문서</b><p><a href="https://doi.org/10.1109/TCCN.2022.3151935">학술지 게재본</a> · <a href="https://arxiv.org/html/2109.05194v1">공개본 전문과 표</a> · <a href="https://arxiv.org/html/2109.05194v1/figs/MSE1_new.png">그림 6(가)</a> · <a href="https://arxiv.org/html/2109.05194v1/figs/MSE2_new.png">그림 6(나)</a></p>
+<p>첨부한 학술지 논문을 바탕으로 쓴 비공식 한국어 해설이다. 표의 세부 수치는 저자 공개본에서 확인했다. 고양이와 수염 예시, 8절의 실험 제안은 해설을 위해 추가했다. 문서 구성은 나무위키 미러의 <a href="https://namu.moe/w/OFDM">OFDM</a>과 <a href="https://namu.moe/w/푸리에%20변환">푸리에 변환</a> 항목을 참고했다.</p></footer></main><a class="up" href="#top" aria-label="맨 위로">↑</a></html>
