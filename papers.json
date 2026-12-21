@@ -1,12 +1,112 @@
 [
   {
-    "title": "OFDM을 만난 Deep JSCC",
-    "subtitle": "다중경로 페이딩 채널을 위한 OFDM 기반 심층 소스·채널 결합 부호화",
-    "authors": "Mingyu Yang · Chenghong Bian · Hun-Seok Kim",
+    "title": "부반송파부터 줄을 세우는 Meta-IMSC",
+    "subtitle": "암묵적 마스킹과 메타학습을 이용한 OFDM 시맨틱 통신의 빠른 적응",
+    "authors": "Mingtong Zhang · Haixia Zhang · Dongfeng Yuan",
+    "venue": "arXiv 2612.05952v1",
+    "year": 2026,
+    "tags": [
+      "OFDM",
+      "이미지 복원",
+      "특징 배치",
+      "메타학습"
+    ],
+    "summary": "특징 중요도를 계산하지 않고도 중요한 정보가 좋은 부반송파에 실리게 할 수 있을까?",
+    "file": "papers/Meta-IMSC_논문위키.html"
+  },
+  {
+    "title": "어느 단말이 보내고, 몇 비트까지 틀려도 될까",
+    "subtitle": "멀티모달 분산 네트워크의 시맨틱 특징 스케줄링과 전송률 제어",
+    "authors": "Huiguo Gao · Guanding Yu · Yangshuo He · Yuanwei Liu",
+    "venue": "IEEE TWC",
+    "year": 2024,
+    "tags": [
+      "멀티모달",
+      "스케줄링",
+      "전송률 제어",
+      "최적화"
+    ],
+    "summary": "서버의 추론 출력이 허용 범위 안에서만 달라진다면, 특징마다 다른 오류율을 허용해 업로드 시간을 줄일 수 있을까?",
+    "file": "papers/Feature_Scheduling_논문위키.html"
+  },
+  {
+    "title": "FAST, 중요한 특징은 언제 어느 안테나로 보낼까",
+    "subtitle": "시공간 중요도를 고려한 시맨틱 통신의 특징 할당",
+    "authors": "Kequan Zhou · Guangyi Zhang · Yunlong Cai · Qiyu Hu · Guanding Yu · A. Lee Swindlehurst",
+    "venue": "IEEE TWC",
+    "year": 2025,
+    "tags": [
+      "특징 배치",
+      "MIMO",
+      "채널 예측",
+      "지식 증류",
+      "이미지 복원"
+    ],
+    "summary": "사진을 복원해 봐야 알 수 있는 중요도를 사진을 보내기 전에 어떻게 구할까?",
+    "file": "papers/FAST_논문위키.html"
+  },
+  {
+    "title": "MDJCM, 학습할 때 잠시 치워 두는 변조기",
+    "subtitle": "아날로그에서 디지털로, 시맨틱 통신을 위한 다중 차수 디지털 결합 부호화·변조",
+    "authors": "Guangyi Zhang · Pujing Yang · Yunlong Cai · Qiyu Hu · Guanding Yu",
+    "venue": "IEEE TCOM",
+    "year": 2025,
+    "tags": [
+      "디지털 시맨틱 통신",
+      "JSCC",
+      "QAM",
+      "엔트로피 모델",
+      "이미지 복원"
+    ],
+    "summary": "복소평면의 정해진 점만 보낼 수 있는데, 점을 고르는 연산에서 기울기가 끊기면 송신기를 어떻게 학습할까?",
+    "file": "papers/MDJCM_논문위키.html"
+  },
+  {
+    "title": "Digital-SC, 단말은 몇 층까지 계산할까",
+    "subtitle": "적응형 신경망 분할과 학습형 비선형 양자화를 이용한 디지털 시맨틱 통신",
+    "authors": "Lei Guo · Wei Chen · Yuxuan Sun · Bo Ai",
     "venue": "IEEE TCCN",
-    "year": 2022,
-    "tags": ["무선통신", "OFDM", "Deep JSCC", "이미지 복원"],
-    "summary": "파일럿 개수와 채널 추정 보정망의 트레이드오프, 그리고 적대적 학습(JSCC-adv)으로 화질(PSNR) 대신 분류 정확도를 끌어올린 실험을 정리한 논문.",
-    "file": "papers/OFDM_JSCC_논문위키.html"
+    "year": 2025,
+    "tags": [
+      "디지털 시맨틱 통신",
+      "협력 추론",
+      "양자화",
+      "프루닝",
+      "지식 증류"
+    ],
+    "summary": "단말의 계산 능력과 보낼 수 있는 비트 수가 모두 제한되어 있다면, 신경망의 어느 층에서 서버에 일을 넘길까?",
+    "file": "papers/Digital-SC_논문위키.html"
+  },
+  {
+    "title": "sDMCM, 네 비트를 틀리고도 더 가까운 답",
+    "subtitle": "시맨틱 통신을 위한 디지털 변조 성상도 매핑",
+    "authors": "Lei Teng · Wannian An · Chen Dong · Xiaodong Xu",
+    "venue": "IEEE IoT Journal",
+    "year": 2025,
+    "tags": [
+      "디지털 시맨틱 통신",
+      "PAM",
+      "QAM",
+      "성상도",
+      "비트 인터리빙"
+    ],
+    "summary": "한 비트만 틀린 12 → 4와 네 비트가 전부 틀린 7 → 8 중 어느 쪽이 더 큰 오류일까?",
+    "file": "papers/sDMCM_논문위키.html"
+  },
+  {
+    "title": "상어 이름은 틀려도 상어가 어디 있는지는 안다",
+    "subtitle": "협력 추론을 위한 어텐션 기반 시맨틱 통신",
+    "authors": "Jiwoong Im · Nayoung Kwon · Taewoo Park · Jiheon Woo · Jaeho Lee · Yongjune Kim",
+    "venue": "IEEE IoT Journal",
+    "year": 2024,
+    "tags": [
+      "협력 추론",
+      "ViT",
+      "어텐션",
+      "패치 선택",
+      "엔트로피"
+    ],
+    "summary": "작은 분류기가 오답을 냈다면, 그 분류기가 눈여겨본 부분도 버려야 할까?",
+    "file": "papers/Attention_Aware_논문위키.html"
   }
 ]

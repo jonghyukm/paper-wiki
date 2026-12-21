@@ -1,215 +1,74 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>논문위키 | 나만의 연구 아카이브</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f1f3f5;
-      color: #24292d;
-      font: 16px/1.6 "Pretendard", "Malgun Gothic", sans-serif;
-      word-break: keep-all;
-    }
-    header {
-      background: #008275;
-      color: white;
-      padding: 14px 4%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-    }
-    header .inner, main {
-      max-width: 970px;
-      margin: auto;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    header span {
-      font-size: 13px;
-      font-weight: normal;
-      opacity: 0.9;
-    }
-    main {
-      padding: 24px 4% 60px;
-    }
-    .controls {
-      background: white;
-      border: 1px solid #d6dcdf;
-      border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    #search {
-      width: 100%;
-      padding: 10px 14px;
-      font-size: 15px;
-      border: 1px solid #cbd3d7;
-      border-radius: 4px;
-      outline: none;
-    }
-    #search:focus {
-      border-color: #008275;
-      box-shadow: 0 0 0 2px rgba(0,130,117,0.15);
-    }
-    .tags {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag-btn {
-      background: #eaf4f2;
-      color: #006c61;
-      border: 1px solid #b8dbd7;
-      border-radius: 16px;
-      padding: 4px 12px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tag-btn:hover, .tag-btn.active {
-      background: #008275;
-      color: white;
-      border-color: #008275;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: white;
-      border: 1px solid #d6dcdf;
-      border-top: 4px solid #008275;
-      border-radius: 4px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.07);
-    }
-    .card-meta {
-      font-size: 12px;
-      color: #56616b;
-      margin-bottom: 6px;
-    }
-    .card-title {
-      font-size: 18px;
-      font-weight: bold;
-      margin: 0 0 4px;
-      color: #006c61;
-    }
-    .card-sub {
-      font-size: 13px;
-      color: #4a5568;
-      margin: 0 0 10px;
-    }
-    .card-summary {
-      font-size: 14px;
-      line-height: 1.55;
-      margin: 0 0 14px;
-      flex-grow: 1;
-    }
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .card-tag {
-      font-size: 11px;
-      background: #f1f3f5;
-      color: #495057;
-      padding: 2px 8px;
-      border-radius: 3px;
-    }
-    .empty {
-      text-align: center;
-      color: #56616b;
-      padding: 40px 0;
-      grid-column: 1 / -1;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="inner">
-      <h1>논문위키 <span id="count">불러오는 중...</span></h1>
-    </div>
-  </header>
-  <main>
-    <div class="controls">
-      <input id="search" type="search" placeholder="제목, 저자, 태그, 내용으로 검색...">
-      <div class="tags" id="tagBar"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </main>
-
-  <script>
-    let papers = [];
-    let activeTag = "전체";
-
-    async function init() {
-      const res = await fetch("papers.json");
-      papers = await res.json();
-      renderTags();
-      renderCards();
-    }
-
-    function renderTags() {
-      const tagSet = new Set(["전체"]);
-      papers.forEach(p => p.tags.forEach(t => tagSet.add(t)));
-      const tagBar = document.getElementById("tagBar");
-      tagBar.innerHTML = [...tagSet].map(t =>
-        `<button class="tag-btn ${t === activeTag ? 'active' : ''}" onclick="setTag('${t}')">${t}</button>`
-      ).join("");
-    }
-
-    function setTag(tag) {
-      activeTag = tag;
-      renderTags();
-      renderCards();
-    }
-
-    function renderCards() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const filtered = papers.filter(p => {
-        const matchTag = activeTag === "전체" || p.tags.includes(activeTag);
-        const text = `${p.title} ${p.subtitle} ${p.authors} ${p.venue} ${p.year} ${p.summary} ${p.tags.join(" ")}`.toLowerCase();
-        return matchTag && text.includes(q);
-      });
-
-      document.getElementById("count").textContent = `총 ${filtered.length}편`;
-      const grid = document.getElementById("grid");
-
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">조건에 맞는 논문이 없습니다.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <a class="card" href="${p.file}">
-          <div class="card-meta">${p.year} · ${p.venue} · ${p.authors}</div>
-          <div class="card-title">${p.title}</div>
-          <div class="card-sub">${p.subtitle}</div>
-          <p class="card-summary">${p.summary}</p>
-          <div class="card-tags">${p.tags.map(t => `<span class="card-tag">#${t}</span>`).join("")}</div>
-        </a>
-      `).join("");
-    }
-
-    document.getElementById("search").addEventListener("input", renderCards);
-    init();
-  </script>
-</body>
-</html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>논문위키 | 시맨틱 통신</title><style>
+* {box-sizing:border-box}
+:root {--ink:#222b32;--muted:#53656a;--mint:#008275;--dark:#00665b;--edge:#d0dbdc;--pale:#ecf6f4;--link:#0966bc;scroll-padding:16px}
+body {margin:0;color:var(--ink);background:#f1f3f5;font:16px/1.84 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:var(--mint);color:white}
+header div,main {max-width:990px;margin:auto}
+header div {display:flex;justify-content:space-between;padding:9px clamp(17px,4vw,45px);align-items:center}
+header a,header strong {color:white;font-size:22px;font-weight:750}
+header a:last-child {font-size:14px;font-weight:500}
+main {background:white;border:1px solid var(--edge);padding:clamp(17px,4vw,45px)}
+a {text-decoration:none;color:var(--link)}
+a:hover {text-decoration:underline}
+h1,h2,h3 {line-height:1.42;letter-spacing:-.035em}
+h1 {margin:6px 0 8px;font-size:clamp(25px,4.6vw,34px)}
+h2 {margin:1.9em 0 .4em;font-size:clamp(21px,3vw,25px);border-bottom:1px solid var(--edge);padding-bottom:8px}
+h2 a {margin-right:.4em}
+h2:target {background:#fff7ce}
+small,footer,.ref,.sub {color:var(--muted);font-size:14px}
+.ref {margin-bottom:17px}
+.tags {margin:18px 0;padding:5px 10px;border:1px solid var(--edge);color:var(--dark);font-size:14px}
+.intro {display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:start;margin-top:22px}
+nav {border:1px solid #bfcaca;padding:12px 18px;font-size:15px}
+nav strong {font-size:18px}
+nav a {display:block;margin:3px 0}
+aside {border:2px solid var(--mint);font-size:14px}
+aside b {display:block;background:var(--mint);color:white;text-align:center;padding:6px}
+dl {margin:0;display:grid;grid-template-columns:74px 1fr}
+dt,dd {padding:8px 10px;margin:0;border-top:1px solid var(--edge)}
+dt {background:var(--pale);font-weight:bold;color:var(--dark)}
+.lead {font-weight:700;font-size:18px;border-left:5px solid var(--mint);background:#f4f8f8;padding:14px 18px;margin:24px 0 18px}
+.flow {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--edge)}
+.flow div {padding:10px 12px;font-size:14px;background:var(--pale);position:relative}
+.flow div:nth-child(even) {background:#f5f8f8}
+.flow b {display:block;color:var(--dark);font-size:12px;letter-spacing:1px}
+.flow div:not(:last-child):after {content:"›";position:absolute;right:2px;top:25%;font-size:22px;color:var(--mint)}
+p {margin:1em 0}
+.eq {padding:13px 15px;background:#f2f7f8;text-align:center;font-family:"Cambria Math","Malgun Gothic",sans-serif;line-height:2;margin:18px 0;overflow-wrap:anywhere}
+sup,sub {line-height:0;font-size:.78em}
+table {width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;margin:20px 0}
+th,td {border:1px solid #becfd0;text-align:left;padding:9px 12px}
+th {background:var(--pale);color:var(--dark)}
+td:first-child {font-weight:600}
+details {margin:22px 0;padding:11px 15px;border:1px solid var(--edge);font-size:15px}
+summary {color:var(--dark);font-weight:700;cursor:pointer}
+details p {margin-bottom:4px}
+ol {padding-left:25px}li {padding-left:4px;margin:12px 0}li::marker {font-weight:bold;color:var(--dark)}
+footer {border-top:1px solid var(--edge);padding:18px 0;margin-top:30px}
+.up {position:fixed;right:12px;bottom:13px;background:var(--dark);color:white;padding:5px 13px;border-radius:4px}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:14px}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2):after{display:none}th,td{font-size:13px;padding:7px 5px;word-break:normal}table{table-layout:auto}.eq{font-size:15px}.ref{font-size:13px}}
+@media print{header,.up{display:none}main{border:0;padding:0}body{font-size:11pt}h2,.ref{break-after:avoid}table,details,.eq,li{break-inside:avoid}details>*{display:block}}
+input{width:100%;padding:12px;font:inherit;border:1px solid #9aafaf;border-radius:5px}
+button{cursor:pointer;font:inherit;background:#eff6f4;color:#00665b;font-size:14px;border:1px solid #c0d8d4;border-radius:18px;padding:4px 11px;margin:4px 3px 4px 0}
+button[aria-pressed=true]{color:white;background:#00776b}
+article{padding:18px 0;border-bottom:1px solid var(--edge)}article a{font-size:20px;color:var(--dark);font-weight:bold;display:block}article p{margin:6px 0}.filters{margin:10px 0}
+</style></head><body><header><div><strong>논문위키</strong><span>시맨틱 통신</span></div></header><main>
+<h1>시스템 모델과 알고리즘</h1>
+<p>논문 7편에서 다루는 질문을 모았습니다. 제목을 누르면 해당 문서로 이동합니다.</p>
+<input type="search" id="q" aria-label="논문 검색" placeholder="제목, 저자, 주제 검색">
+<div class="filters"><button aria-pressed="true">전체</button><button aria-pressed="false">OFDM</button><button aria-pressed="false">이미지 복원</button><button aria-pressed="false">특징 배치</button><button aria-pressed="false">메타학습</button><button aria-pressed="false">멀티모달</button><button aria-pressed="false">스케줄링</button><button aria-pressed="false">전송률 제어</button><button aria-pressed="false">최적화</button><button aria-pressed="false">MIMO</button><button aria-pressed="false">채널 예측</button><button aria-pressed="false">지식 증류</button><button aria-pressed="false">디지털 시맨틱 통신</button><button aria-pressed="false">JSCC</button><button aria-pressed="false">QAM</button><button aria-pressed="false">엔트로피 모델</button><button aria-pressed="false">협력 추론</button><button aria-pressed="false">양자화</button><button aria-pressed="false">프루닝</button><button aria-pressed="false">PAM</button><button aria-pressed="false">성상도</button><button aria-pressed="false">비트 인터리빙</button><button aria-pressed="false">ViT</button><button aria-pressed="false">어텐션</button><button aria-pressed="false">패치 선택</button><button aria-pressed="false">엔트로피</button></div><small id="count" aria-live="polite">7편</small>
+<article data-tags="OFDM,이미지 복원,특징 배치,메타학습"><small>2026　·　arXiv 2612.05952v1　·　OFDM / 이미지 복원 / 특징 배치 / 메타학습</small><a href="papers/Meta-IMSC_논문위키.html">부반송파부터 줄을 세우는 Meta-IMSC</a><p>특징 중요도를 계산하지 않고도 중요한 정보가 좋은 부반송파에 실리게 할 수 있을까?</p><small>암묵적 마스킹과 메타학습을 이용한 OFDM 시맨틱 통신의 빠른 적응<br>Mingtong Zhang · Haixia Zhang · Dongfeng Yuan</small></article>
+<article data-tags="멀티모달,스케줄링,전송률 제어,최적화"><small>2024　·　IEEE TWC　·　멀티모달 / 스케줄링 / 전송률 제어 / 최적화</small><a href="papers/Feature_Scheduling_논문위키.html">어느 단말이 보내고, 몇 비트까지 틀려도 될까</a><p>서버의 추론 출력이 허용 범위 안에서만 달라진다면, 특징마다 다른 오류율을 허용해 업로드 시간을 줄일 수 있을까?</p><small>멀티모달 분산 네트워크의 시맨틱 특징 스케줄링과 전송률 제어<br>Huiguo Gao · Guanding Yu · Yangshuo He · Yuanwei Liu</small></article>
+<article data-tags="특징 배치,MIMO,채널 예측,지식 증류,이미지 복원"><small>2025　·　IEEE TWC　·　특징 배치 / MIMO / 채널 예측 / 지식 증류 / 이미지 복원</small><a href="papers/FAST_논문위키.html">FAST, 중요한 특징은 언제 어느 안테나로 보낼까</a><p>사진을 복원해 봐야 알 수 있는 중요도를 사진을 보내기 전에 어떻게 구할까?</p><small>시공간 중요도를 고려한 시맨틱 통신의 특징 할당<br>Kequan Zhou · Guangyi Zhang · Yunlong Cai · Qiyu Hu · Guanding Yu · A. Lee Swindlehurst</small></article>
+<article data-tags="디지털 시맨틱 통신,JSCC,QAM,엔트로피 모델,이미지 복원"><small>2025　·　IEEE TCOM　·　디지털 시맨틱 통신 / JSCC / QAM / 엔트로피 모델 / 이미지 복원</small><a href="papers/MDJCM_논문위키.html">MDJCM, 학습할 때 잠시 치워 두는 변조기</a><p>복소평면의 정해진 점만 보낼 수 있는데, 점을 고르는 연산에서 기울기가 끊기면 송신기를 어떻게 학습할까?</p><small>아날로그에서 디지털로, 시맨틱 통신을 위한 다중 차수 디지털 결합 부호화·변조<br>Guangyi Zhang · Pujing Yang · Yunlong Cai · Qiyu Hu · Guanding Yu</small></article>
+<article data-tags="디지털 시맨틱 통신,협력 추론,양자화,프루닝,지식 증류"><small>2025　·　IEEE TCCN　·　디지털 시맨틱 통신 / 협력 추론 / 양자화 / 프루닝 / 지식 증류</small><a href="papers/Digital-SC_논문위키.html">Digital-SC, 단말은 몇 층까지 계산할까</a><p>단말의 계산 능력과 보낼 수 있는 비트 수가 모두 제한되어 있다면, 신경망의 어느 층에서 서버에 일을 넘길까?</p><small>적응형 신경망 분할과 학습형 비선형 양자화를 이용한 디지털 시맨틱 통신<br>Lei Guo · Wei Chen · Yuxuan Sun · Bo Ai</small></article>
+<article data-tags="디지털 시맨틱 통신,PAM,QAM,성상도,비트 인터리빙"><small>2025　·　IEEE IoT Journal　·　디지털 시맨틱 통신 / PAM / QAM / 성상도 / 비트 인터리빙</small><a href="papers/sDMCM_논문위키.html">sDMCM, 네 비트를 틀리고도 더 가까운 답</a><p>한 비트만 틀린 12 → 4와 네 비트가 전부 틀린 7 → 8 중 어느 쪽이 더 큰 오류일까?</p><small>시맨틱 통신을 위한 디지털 변조 성상도 매핑<br>Lei Teng · Wannian An · Chen Dong · Xiaodong Xu</small></article>
+<article data-tags="협력 추론,ViT,어텐션,패치 선택,엔트로피"><small>2024　·　IEEE IoT Journal　·　협력 추론 / ViT / 어텐션 / 패치 선택 / 엔트로피</small><a href="papers/Attention_Aware_논문위키.html">상어 이름은 틀려도 상어가 어디 있는지는 안다</a><p>작은 분류기가 오답을 냈다면, 그 분류기가 눈여겨본 부분도 버려야 할까?</p><small>협력 추론을 위한 어텐션 기반 시맨틱 통신<br>Jiwoong Im · Nayoung Kwon · Taewoo Park · Jiheon Woo · Jaeho Lee · Yongjune Kim</small></article>
+<script>
+const q=document.querySelector('#q'),buttons=[...document.querySelectorAll('button')],rows=[...document.querySelectorAll('article')];
+let tag='전체';
+function update(){let count=0;for(const row of rows){row.hidden=!(tag==='전체'||row.dataset.tags.split(',').includes(tag))||!row.textContent.toLowerCase().includes(q.value.toLowerCase().trim());if(!row.hidden)count++}
+document.querySelector('#count').textContent=count?count+'편':'조건에 맞는 논문이 없습니다.'}
+buttons.forEach(b=>b.onclick=()=>{tag=b.textContent;buttons.forEach(v=>v.setAttribute('aria-pressed',v===b));update()});
+q.oninput=update;
+</script></main></body></html>
